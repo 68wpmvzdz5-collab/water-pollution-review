@@ -1,0 +1,2564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《水污染控制工程（II）》期末复习网页</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #0284c7;
+    --primary-soft: #e0f2fe;
+    --accent: #0d9488;
+    --warn-bg: #fff7ed;
+    --warn-border: #fdba74;
+    --ok: #16a34a;
+    --ok-bg: #dcfce7;
+    --err: #dc2626;
+    --err-bg: #fee2e2;
+    --shadow: 0 4px 16px rgba(15,23,42,0.06);
+  }
+  body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #38bdf8;
+    --primary-soft: #0c4a6e;
+    --accent: #2dd4bf;
+    --warn-bg: #431407;
+    --warn-border: #9a3412;
+    --ok-bg: #14532d;
+    --err-bg: #7f1d1d;
+    --shadow: 0 4px 16px rgba(0,0,0,0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65;
+  }
+  .layout { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: 270px; background: var(--card); border-right: 1px solid var(--border);
+    padding: 20px 16px; position: sticky; top: 0; height: 100vh; overflow-y: auto; flex-shrink: 0;
+  }
+  .brand { font-size: 1.15rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+  .brand-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 16px; }
+  .search-input {
+    width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font-size: 0.9rem; margin-bottom: 14px;
+  }
+  .nav-link {
+    display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); text-decoration: none;
+    font-size: 0.92rem; margin-bottom: 4px; transition: 0.15s;
+  }
+  .nav-link:hover { background: var(--primary-soft); color: var(--primary); }
+  .nav-link.highlight { font-weight: 700; color: var(--primary); background: var(--primary-soft); }
+  .stats-box {
+    margin-top: 18px; padding: 12px; background: var(--bg); border-radius: 10px;
+    border: 1px solid var(--border); font-size: 0.85rem;
+  }
+  .stats-box div { margin: 4px 0; }
+  .main { flex: 1; padding: 28px 36px; max-width: 1100px; margin: 0 auto; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    margin-bottom: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+  }
+  .btn-outline, .btn-toggle, .btn-ans, .pill {
+    cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 7px 14px; border-radius: 8px; font-size: 0.88rem; transition: 0.15s;
+  }
+  .btn-outline:hover, .btn-toggle:hover, .btn-ans:hover { border-color: var(--primary); color: var(--primary); }
+  .section-block { margin-bottom: 42px; }
+  .section-header {
+    display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .section-header h2 { margin: 4px 0; font-size: 1.45rem; }
+  .muted { color: var(--muted); font-size: 0.9rem; margin: 0; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .badge-hot { background: #fee2e2; color: #b91c1c; }
+  .count-pill {
+    background: var(--primary-soft); color: var(--primary); padding: 4px 12px; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 600;
+  }
+  .calc-alert {
+    background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 20px; font-size: 0.92rem;
+  }
+  .calc-alert ul { margin: 6px 0 0 18px; padding: 0; }
+  .sub-banner {
+    margin: 22px 0 12px; padding-left: 10px; border-left: 4px solid var(--primary); font-size: 1.12rem;
+  }
+  .calc-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .calc-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .calc-top h4 { margin: 0; font-size: 1.08rem; }
+  .q-tag { padding: 2px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
+  .tag-biofilm { background: #ccfbf1; color: #0f766e; }
+  .tag-biotech { background: #e0f2fe; color: #0369a1; }
+  .q-stem { font-size: 0.95rem; margin: 8px 0 12px; }
+  .kp-box {
+    background: var(--bg); border-left: 3px solid var(--accent); padding: 10px 14px;
+    border-radius: 8px; font-size: 0.88rem; margin-bottom: 12px;
+  }
+  .kp-box ol { margin: 6px 0 0 18px; padding: 0; }
+  .sol-box {
+    display: none; margin-top: 12px; padding: 14px; background: var(--bg);
+    border-radius: 10px; border: 1px dashed var(--primary);
+  }
+  .sol-box.open { display: block; }
+  .formula {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92rem;
+    padding: 6px 10px; margin: 6px 0; background: var(--card); border-radius: 6px; border: 1px solid var(--border);
+  }
+  .warn-note { font-size: 0.88rem; color: #b45309; margin: 8px 0 0; }
+  body.dark .warn-note { color: #fbbf24; }
+  .formula-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.92rem; }
+  .kp-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-bottom: 20px;
+  }
+  .kp-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; box-shadow: var(--shadow);
+  }
+  .kp-card h4 { margin: 0 0 8px; color: var(--primary); font-size: 1rem; }
+  .kp-card ul { margin: 0; padding-left: 18px; font-size: 0.9rem; }
+  .kp-card li { margin-bottom: 5px; }
+  .qbank-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; box-shadow: var(--shadow);
+  }
+  .qbank-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .qbank-head h3 { margin: 0; font-size: 1.08rem; }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .q-item {
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+  }
+  .q-item:last-child { border-bottom: none; }
+  .q-item-head { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+  .q-type-badge {
+    flex-shrink: 0; padding: 2px 8px; border-radius: 5px; font-size: 0.75rem; font-weight: 700; margin-top: 2px;
+  }
+  .type-choice { background: #e0f2fe; color: #0369a1; }
+  .type-fill { background: #fef3c7; color: #b45309; }
+  .type-subj { background: #ede9fe; color: #6d28d9; }
+  .opts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .opt-btn {
+    text-align: left; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); cursor: pointer; font-size: 0.9rem; transition: 0.15s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+  .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+  .q-actions { display: flex; align-items: center; gap: 12px; }
+  .judge-msg { font-size: 0.86rem; font-weight: 700; }
+  .ans-box {
+    display: none; margin-top: 10px; padding: 10px 14px; background: var(--bg);
+    border-radius: 8px; border-left: 3px solid var(--ok); font-size: 0.9rem;
+  }
+  .ans-box.open { display: block; }
+  .ans-exp { margin-top: 4px; color: var(--muted); font-size: 0.85rem; }
+  @media (max-width: 860px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); }
+    .main { padding: 18px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">水污染控制工程（II）</div>
+    <div class="brand-sub">期末复习 · 第13周总复习 + 题库 + 五大计算</div>
+    <input type="text" id="searchBox" class="search-input" placeholder="🔍 搜索知识点或题目关键词..." oninput="searchAll(this.value)">
+    <nav>
+      <a href="#calc-section" class="nav-link highlight">🧮 五大计算母题（生物膜/生物技术）</a>
+      <a href="#ch1" class="nav-link">第1章 污水水质与污水出路</a>
+      <a href="#ch2" class="nav-link">第2章 污水物化处理技术</a>
+      <a href="#ch3" class="nav-link">第3章 污水生化处理技术</a>
+      <a href="#ch4" class="nav-link">第4章 污水深度处理技术</a>
+      <a href="#ch5" class="nav-link">第5章 污泥的处理与处置</a>
+      <a href="#ch6" class="nav-link">第6章 工业废水处理</a>
+    </nav>
+    <div class="stats-box">
+      <div><b>刷题统计（单选/判断）</b></div>
+      <div>已做：<span id="statDone">0</span> 题</div>
+      <div>答对：<span id="statOk" style="color:var(--ok);font-weight:700;">0</span> 题</div>
+      <div>正确率：<span id="statRate">-</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <strong style="font-size:1.1rem;">《水污染控制工程（II）》交互式期末复习工作台</strong>
+        <div class="muted">涵盖：5 大计算母题（生物膜法 + 生物技术）+ 6 章知识框架 + 123 道题库精选练习</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-outline" onclick="toggleAllAnswers()">全部显示/隐藏题库答案</button>
+        <button class="btn-outline" onclick="document.body.classList.toggle('dark')">🌓 切换深色模式</button>
+      </div>
+    </div>
+
+    
+<section id="calc-section" class="section-block">
+  <div class="section-header">
+    <div>
+      <span class="badge badge-hot">期末核心 · 100分母题</span>
+      <h2>五大计算母题精讲（生物膜法 &amp; 生物技术）</h2>
+      <p class="muted">严格依据《第13周总复习》与 5 道计算母题编写，每题均含【使用的知识点】、【完整分步过程】与【易错点】。</p>
+    </div>
+    <button class="btn-outline" onclick="toggleAllCalc()">展开/收起全部解答</button>
+  </div>
+
+  <div class="calc-alert">
+    <strong>⚠️ 考试高频易错总原则：</strong>
+    <ul>
+      <li><b>承担负荷 vs 去除负荷</b>：<b>生物滤池、生物转盘、UASB</b> 容积/面积负荷均为<b>承担负荷</b>（分子用进水 S<sub>0</sub>）；<b>生物接触氧化池、厌氧接触池、活性污泥去除负荷</b>均为<b>去除负荷</b>（分子用 S<sub>0</sub> - S<sub>e</sub>）。</li>
+      <li><b>单位换算</b>：1 mg/L = 1 g/m<sup>3</sup> = 10<sup>-3</sup> kg/m<sup>3</sup>；注意区分 m<sup>3</sup>/h 与 m<sup>3</sup>/d（×24）。</li>
+    </ul>
+  </div>
+
+  <h3 class="sub-banner">板块 A：生物膜法计算</h3>
+
+  <div class="calc-card">
+    <div class="calc-top">
+      <span class="q-tag tag-biofilm">生物膜法 · 第4题（25分）</span>
+      <h4>高负荷生物滤池回流及负荷校核（1192.JPG）</h4>
+    </div>
+    <p class="q-stem">选用高负荷生物滤池处理污水，设计水量 Q = 5200 m<sup>3</sup>/d，原水 BOD<sub>5</sub> 为 210 mg/L。采用出水回流，使生物滤池进水 BOD<sub>5</sub> 为 150 mg/L，出水 BOD<sub>5</sub> 为 30 mg/L。滤池有机容积负荷 L<sub>v</sub> = 1.2 kgBOD<sub>5</sub>/(m<sup>3</sup>滤料·d)，按进入滤池的总水量和稀释后进水 BOD<sub>5</sub> 计算，有效水深 h = 2.0 m。试确定回流比 R、滤床总有效容积、滤床总表面积及表面水力负荷，并判断表面水力负荷是否处于高负荷生物滤池的常见范围。</p>
+    <div class="kp-box">
+      <b>📌 使用的知识点（第09周第1-2课第73页 / 第13周总复习第14–15页）：</b>
+      <ol>
+        <li><b>回流物料衡算</b>：(Q + RQ)S<sub>0</sub> = QS<sub>i</sub> + RQS<sub>e</sub> ⇒ R = (S<sub>i</sub> - S<sub>0</sub>) / (S<sub>0</sub> - S<sub>e</sub>)。</li>
+        <li><b>承担负荷算容积</b>：V = Q<sub>总</sub> · S<sub>0</sub> × 10<sup>-3</sup> / L<sub>v</sub>，其中 Q<sub>总</sub> = Q(1 + R)。</li>
+        <li><b>表面积与水力负荷</b>：A = V / h，q = Q<sub>总</sub> / A；高负荷生物滤池表面水力负荷常见范围为 <b>5–40 m<sup>3</sup>/(m<sup>2</sup>·d)</b>。</li>
+      </ol>
+    </div>
+    <button class="btn-toggle" onclick="toggleSol(this)">显示完整计算过程</button>
+    <div class="sol-box">
+      <p><b>1. 求回流比 R：</b></p>
+      <div class="formula">R = (210 - 150) / (150 - 30) = 60 / 120 = <b>0.50</b></div>
+      <p><b>2. 求进入滤池的总水量 Q<sub>总</sub>：</b></p>
+      <div class="formula">Q<sub>总</sub> = Q(1 + R) = 5200 × (1 + 0.50) = <b>7800 m<sup>3</sup>/d</b></div>
+      <p><b>3. 求滤床总有效容积 V（承担负荷）：</b></p>
+      <div class="formula">V = (7800 × 150 × 10<sup>-3</sup>) / 1.2 = 1170 / 1.2 = <b>975 m<sup>3</sup></b></div>
+      <p><b>4. 求滤床总表面积 A：</b></p>
+      <div class="formula">A = V / h = 975 / 2.0 = <b>487.5 m<sup>2</sup></b></div>
+      <p><b>5. 求表面水力负荷 q 并校核：</b></p>
+      <div class="formula">q = Q<sub>总</sub> / A = 7800 / 487.5 = <b>16.0 m<sup>3</sup>/(m<sup>2</sup>·d)</b></div>
+      <p class="warn-note">✅ <b>校核结论</b>：16.0 m<sup>3</sup>/(m<sup>2</sup>·d) 处于高负荷生物滤池常见范围 5–40 m<sup>3</sup>/(m<sup>2</sup>·d) 内，设计合理。<br>⚠️ <b>易错点</b>：必须用总水量 Q<sub>总</sub>=7800 m<sup>3</sup>/d，且分子用 S<sub>0</sub>=150（承担负荷）而非 150-30。</p>
+    </div>
+  </div>
+
+  <div class="calc-card compact-card">
+    <div class="calc-top"><span class="q-tag tag-biofilm">生物膜法拓展公式</span><h4>普通生物滤池 / 生物转盘 / 生物接触氧化池</h4></div>
+    <ul class="formula-list">
+      <li><b>普通生物滤池（题库第28题）</b>：水力负荷 L<sub>F</sub> = Q/A；体积负荷 L<sub>V</sub> = Q/V；有机去除负荷 L<sub>s</sub> = Q(S<sub>0</sub>-S<sub>e</sub>)×10<sup>-3</sup> / V。</li>
+      <li><b>生物转盘（第13周总复习第15页）</b>：总面积 A = QS<sub>0</sub>×10<sup>-3</sup> / L<sub>A</sub>（承担负荷）；盘片数 <b>m = 4A / (2πD<sup>2</sup>) = 0.64 A / D<sup>2</sup></b>。</li>
+      <li><b>生物接触氧化池（第13周总复习第15页）</b>：填料体积 <b>V = Q(S<sub>0</sub> - S<sub>e</sub>)×10<sup>-3</sup> / L<sub>v</sub>（去除负荷！）</b>，面积 A = V/h<sub>0</sub>。</li>
+    </ul>
+  </div>
+
+  <h3 class="sub-banner">板块 B：生物技术计算（营养盐 · 活性污泥 · 供气量 · UASB）</h3>
+
+  <div class="calc-card">
+    <div class="calc-top">
+      <span class="q-tag tag-biotech">生物技术 · 第1题（10分）</span>
+      <h4>生物处理营养盐补充量（1191.JPG / 题库第24题）</h4>
+    </div>
+    <p class="q-stem">某废水采用生物法处理，流量 Q = 200 m<sup>3</sup>/h，进水 BOD<sub>5</sub> 为 300 mg/L，氨氮（NH<sub>3</sub>-N）含量为 5 mg/L，要求 BOD<sub>5</sub> 去除率为 90%。按每 100 份 BOD<sub>5</sub> 需要 5 份 N 和 1 份 P（质量比）计算所需补充氮量，并换算为工业硫酸铵投加量。工业硫酸铵含氮量为 20%，不考虑其他氮源及氮损失。</p>
+    <div class="kp-box">
+      <b>📌 使用的知识点（第四章02课第13页、第30页）：</b>
+      <ol>
+        <li><b>好氧生物营养比</b>：BOD<sub>5</sub> : N : P = 100 : 5 : 1（按<b>去除的 BOD<sub>5</sub> 量</b>计算需氮量）。</li>
+        <li><b>物料平衡</b>：需补充氮量 = 微生物需氮量 - 原水自带氨氮量。</li>
+        <li><b>药剂换算</b>：硫酸铵投加量 = 需补充纯氮量 / 20%。</li>
+      </ol>
+    </div>
+    <button class="btn-toggle" onclick="toggleSol(this)">显示完整计算过程</button>
+    <div class="sol-box">
+      <div class="formula">1. 日水量：Q = 200 × 24 = <b>4800 m<sup>3</sup>/d</b></div>
+      <div class="formula">2. 每日去除 BOD<sub>5</sub>：ΔBOD<sub>5</sub> = 4800 × 300 × 90% × 10<sup>-3</sup> = 4800 × 0.27 = <b>1296 kg/d</b></div>
+      <div class="formula">3. 微生物需氮量：N<sub>需</sub> = 1296 × (5/100) = <b>64.8 kg N/d</b></div>
+      <div class="formula">4. 原水提供氮量：N<sub>原</sub> = 4800 × 5 × 10<sup>-3</sup> = <b>24.0 kg N/d</b></div>
+      <div class="formula">5. 需补充氮量：N<sub>补</sub> = 64.8 - 24.0 = <b>40.8 kg N/d</b></div>
+      <div class="formula">6. 工业硫酸铵投加量：M = 40.8 / 20% = <b>204 kg/d</b></div>
+    </div>
+  </div>
+
+  <div class="calc-card">
+    <div class="calc-top">
+      <span class="q-tag tag-biotech">生物技术 · 第2题（30分）</span>
+      <h4>活性污泥动力学、曝气池容积及供气量（1194.JPG）</h4>
+    </div>
+    <p class="q-stem">某城市污水处理厂采用完全混合活性污泥法，设计污水量为 12000 m<sup>3</sup>/d，曝气池进水 BOD<sub>5</sub> 为 220 mg/L，出水溶解性 BOD<sub>5</sub> 为 20 mg/L，曝气池混合液挥发性悬浮固体浓度为 2500 mgMLVSS/L。已知 q<sub>max</sub> = 1.0 d<sup>-1</sup>，K<sub>s</sub> = 50 mg/L，Y = 0.50 kgVSS/kgBOD<sub>5</sub>，K<sub>d</sub> = 0.05 d<sup>-1</sup>。计算时采用：q = q<sub>max</sub>S<sub>e</sub>/(K<sub>s</sub>+S<sub>e</sub>)，1/θ<sub>c</sub> = Yq - K<sub>d</sub>，V = YQ(S<sub>0</sub>-S<sub>e</sub>)θ<sub>c</sub>/[X(1+K<sub>d</sub>θ<sub>c</sub>)]。<br>该曝气池实际需氧量为 195.8 kgO<sub>2</sub>/h，采用微孔曝气盘，氧利用率 E<sub>A</sub> = 18%，曝气盘安装在水下 4 m 处，计算温度 25℃，混合液 DO 浓度 c = 2 mg/L。其他参数：α = 0.80，β = 0.90，ρ = 1.0，F = 0.80；20℃ 和 25℃ 清水中饱和溶解氧浓度分别为 9.17 mg/L 和 8.40 mg/L，当地大气压 1.013×10<sup>5</sup> Pa。求：（1）q 和 θ<sub>c</sub>；（2）V；（3）p<sub>d</sub> 及 φ<sub>0</sub>；（4）c̄<sub>s</sub>(25)；（5）O<sub>s</sub> 和 G<sub>s</sub>。</p>
+    <div class="kp-box">
+      <b>📌 使用的知识点（第四章02课20–22页；第五章04课14–19页；第五章03课47–53页）：</b>
+      <ol>
+        <li><b>劳-麦方程与污泥龄法</b>：q = q<sub>max</sub>S<sub>e</sub>/(K<sub>s</sub>+S<sub>e</sub>)；1/θ<sub>c</sub> = Yq - K<sub>d</sub>；V = YQ(S<sub>0</sub>-S<sub>e</sub>)θ<sub>c</sub> / [X(1+K<sub>d</sub>θ<sub>c</sub>)]。</li>
+        <li><b>鼓风曝气供气公式链</b>：p<sub>d</sub> = p + 9.8×10<sup>3</sup>H；φ<sub>0</sub> = 21(1-E<sub>A</sub>)/[79+21(1-E<sub>A</sub>)]×100%；c̄<sub>s(T)</sub> = c<sub>s(T)</sub>[p<sub>d</sub>/(2.026×10<sup>5</sup>) + φ<sub>0</sub>/42]；O<sub>s</sub> = O<sub>2</sub>·c<sub>s(20)</sub> / [α(βρc̄<sub>s(T)</sub>-c)·1.024<sup>T-20</sup>·F]；G<sub>s</sub> = O<sub>s</sub> / (0.28E<sub>A</sub>)。</li>
+      </ol>
+    </div>
+    <button class="btn-toggle" onclick="toggleSol(this)">显示完整计算过程</button>
+    <div class="sol-box">
+      <div class="formula">(1) q = 1.0 × 20 / (50 + 20) = 20 / 70 ≈ <b>0.2857 d<sup>-1</sup></b></div>
+      <div class="formula">&nbsp;&nbsp;&nbsp;&nbsp;1/θ<sub>c</sub> = 0.50 × (20/70) - 0.05 = 6.5/70 d<sup>-1</sup> ⇒ θ<sub>c</sub> = 70/6.5 ≈ <b>10.77 d</b></div>
+      <div class="formula">(2) 用分数代换 θ<sub>c</sub>/(1+K<sub>d</sub>θ<sub>c</sub>) = (70/6.5)/(10/6.5) = 7：<br>&nbsp;&nbsp;&nbsp;&nbsp;V = 0.50 × 12000 × (220 - 20) × 7 / 2500 = <b>3360 m<sup>3</sup></b></div>
+      <div class="formula">(3) p<sub>d</sub> = 1.013×10<sup>5</sup> + 9.8×10<sup>3</sup> × 4.0 = <b>1.405×10<sup>5</sup> Pa</b></div>
+      <div class="formula">&nbsp;&nbsp;&nbsp;&nbsp;φ<sub>0</sub> = 21×(1-0.18) / [79 + 21×(1-0.18)] × 100% = 17.22 / 96.22 × 100% ≈ <b>17.90%</b></div>
+      <div class="formula">(4) c̄<sub>s</sub>(25) = 8.40 × (1.405×10<sup>5</sup> / 2.026×10<sup>5</sup> + 17.90 / 42) = 8.40 × (0.6935 + 0.4262) ≈ <b>9.405 mg/L</b></div>
+      <div class="formula">(5) 分子 = 195.8 × 9.17 = 1795.486；分母 = 0.80 × (0.90×1.0×9.405 - 2.0) × 1.024<sup>5</sup> × 0.80 = 0.80 × 6.4645 × 1.1259 × 0.80 ≈ 4.6582<br>&nbsp;&nbsp;&nbsp;&nbsp;O<sub>s</sub> = 1795.486 / 4.6582 ≈ <b>385.45 kgO<sub>2</sub>/h</b></div>
+      <div class="formula">&nbsp;&nbsp;&nbsp;&nbsp;G<sub>s</sub> = 385.45 / (0.28 × 0.18) = 385.45 / 0.0504 ≈ <b>7647.8 m<sup>3</sup>/h</b>（约 <b>127.46 m<sup>3</sup>/min</b>）</div>
+      <p class="warn-note">⚠️ <b>易错点</b>：φ<sub>0</sub>/42 中的 φ<sub>0</sub> 直接代百分数数值 17.90；计算 G<sub>s</sub> 时 E<sub>A</sub> 代小数 0.18。</p>
+    </div>
+  </div>
+
+  <div class="calc-card">
+    <div class="calc-top">
+      <span class="q-tag tag-biotech">生物技术 · 第3题（15分）</span>
+      <h4>UASB 反应区容积、HRT 及消化气产量（1193.JPG）</h4>
+    </div>
+    <p class="q-stem">某啤酒废水量为 1000 m<sup>3</sup>/d，溶解性 COD 为 2000 mg/L，采用 UASB 反应器处理。设计反应区容积负荷 L = 10 kgCOD/(m<sup>3</sup>·d)，按进水 COD 承担负荷计算，COD 去除率为 90%，消化气产率按 0.40—0.50 m<sup>3</sup>/kgCOD 去除量估算。试计算反应区有效容积、水力停留时间、每日 COD 去除量及消化气产量范围。</p>
+    <div class="kp-box">
+      <b>📌 使用的知识点（第七章69–72页、76页 / 第13周总复习第9页）：</b>
+      <ol>
+        <li><b>UASB 承担负荷</b>：V = Q · S<sub>0</sub> × 10<sup>-3</sup> / L（用进水 COD）。</li>
+        <li><b>水力停留时间</b>：HRT = V / Q。</li>
+        <li><b>按 COD 去除量估算产气量</b>：ΔCOD = Q · S<sub>0</sub> · η × 10<sup>-3</sup>；Q<sub>气</sub> = (0.40–0.50) × ΔCOD。</li>
+      </ol>
+    </div>
+    <button class="btn-toggle" onclick="toggleSol(this)">显示完整计算过程</button>
+    <div class="sol-box">
+      <div class="formula">1. 反应区有效容积：V = 1000 × 2000 × 10<sup>-3</sup> / 10 = 2000 / 10 = <b>200 m<sup>3</sup></b></div>
+      <div class="formula">2. 水力停留时间：HRT = 200 / 1000 = <b>0.2 d = 4.8 h</b></div>
+      <div class="formula">3. 每日 COD 去除量：ΔCOD = 1000 × 2000 × 0.90 × 10<sup>-3</sup> = <b>1800 kgCOD/d</b></div>
+      <div class="formula">4. 消化气产量范围：1800 × 0.40 = 720 m<sup>3</sup>/d；1800 × 0.50 = 900 m<sup>3</sup>/d ⇒ <b>720 ~ 900 m<sup>3</sup>/d</b></div>
+    </div>
+  </div>
+
+  <div class="calc-card">
+    <div class="calc-top">
+      <span class="q-tag tag-biotech">生物技术 · 第5题（20分）</span>
+      <h4>污泥负荷、污泥龄、剩余污泥量及实际需氧量（1190.JPG）</h4>
+    </div>
+    <p class="q-stem">某城市污水采用活性污泥法处理，废水量为 25000 m<sup>3</sup>/d，曝气池容积为 8000 m<sup>3</sup>，进水 BOD<sub>5</sub> 为 300 mg/L，BOD<sub>5</sub> 去除率为 90%。曝气池混合液悬浮固体浓度为 3000 mg/L，其中挥发性悬浮固体占 75%。已知 Y = 0.60 kgVSS/kgBOD<sub>5</sub>，K<sub>d</sub> = 0.07 d<sup>-1</sup>，a' = 0.45 kgO<sub>2</sub>/kgBOD<sub>5</sub>，b' = 0.14 kgO<sub>2</sub>/(kgMLVSS·d)。试计算：（1）污泥负荷（去除负荷）；（2）每日剩余污泥量（分别按 VSS 和 SS 计）及污泥龄；（3）每日实际需氧量。</p>
+    <div class="kp-box">
+      <b>📌 使用的知识点（第五章04课35–48页、60–61页 / 第13周总复习第12页）：</b>
+      <ol>
+        <li><b>污泥去除负荷</b>：L<sub>s</sub> = Q(S<sub>0</sub>-S<sub>e</sub>) / (X<sub>v</sub>V)（基于 MLVSS）。</li>
+        <li><b>剩余污泥量（合成产率系数法）</b>：ΔX<sub>v</sub> = YQ(S<sub>0</sub>-S<sub>e</sub>) - K<sub>d</sub>X<sub>v</sub>V；ΔX<sub>SS</sub> = ΔX<sub>v</sub> / f。</li>
+        <li><b>污泥龄</b>：θ<sub>c</sub> = X<sub>v</sub>V / ΔX<sub>v</sub>。</li>
+        <li><b>实际需氧量</b>：O<sub>2</sub> = a'Q(S<sub>0</sub>-S<sub>e</sub>) + b'X<sub>v</sub>V。</li>
+      </ol>
+    </div>
+    <button class="btn-toggle" onclick="toggleSol(this)">显示完整计算过程</button>
+    <div class="sol-box">
+      <div class="formula">前置换算：Q(S<sub>0</sub>-S<sub>e</sub>) = 25000 × (300×0.90) × 10<sup>-3</sup> = <b>6750 kgBOD<sub>5</sub>/d</b><br>X<sub>v</sub> = 3000 × 75% = 2250 mg/L = 2.25 kg/m<sup>3</sup> ⇒ X<sub>v</sub>V = 2.25 × 8000 = <b>18000 kgMLVSS</b></div>
+      <div class="formula">(1) 污泥去除负荷（按 MLVSS）：L<sub>s</sub> = 6750 / 18000 = <b>0.375 kgBOD<sub>5</sub>/(kgMLVSS·d)</b><br>&nbsp;&nbsp;&nbsp;&nbsp;（若按 MLSS 计：6750 / (3.0×8000) = <b>0.2813 kgBOD<sub>5</sub>/(kgMLSS·d)</b>）</div>
+      <div class="formula">(2) ΔX<sub>v</sub> = 0.60 × 6750 - 0.07 × 18000 = 4050 - 1260 = <b>2790 kgVSS/d</b><br>&nbsp;&nbsp;&nbsp;&nbsp;ΔX<sub>SS</sub> = 2790 / 0.75 = <b>3720 kgSS/d</b><br>&nbsp;&nbsp;&nbsp;&nbsp;θ<sub>c</sub> = 18000 / 2790 ≈ <b>6.45 d</b></div>
+      <div class="formula">(3) O<sub>2</sub> = 0.45 × 6750 + 0.14 × 18000 = 3037.5 + 2520 = <b>5557.5 kgO<sub>2</sub>/d</b></div>
+    </div>
+  </div>
+</section>
+
+    
+        <section id="ch1" class="section-block">
+          <div class="section-header">
+            <div>
+              <h2>第1章 污水水质与污水出路</h2>
+              <p class="muted">污染指标、可生化性、水体自净与氧垂曲线、排放标准</p>
+            </div>
+            <span class="count-pill">本章知识点 3 块 · 题库精选 18 题</span>
+          </div>
+          <div class="kp-grid"><div class="kp-card"><h4>核心水质指标</h4><ul><li>物理指标：温度、色度、嗅和味、固体物质（SS 等）。</li><li>化学指标：<b>TOD &gt; COD<sub>Cr</sub> &gt; BOD<sub>5</sub></b>；<b>BOD<sub>5</sub> ≈ 0.68 BOD<sub>u</sub></b>。</li><li>可生化性判定（BOD<sub>5</sub>/COD）：<b>&gt;0.45 易降解</b>；0.3–0.4 可降解；0.2–0.3 较难；&lt;0.2 难降解。</li><li>氮素关系：<b>TKN（凯氏氮）= 有机氮 + NH<sub>3</sub>-N</b>；<b>TN（总氮）= TKN + NO<sub>2</sub><sup>-</sup>-N + NO<sub>3</sub><sup>-</sup>-N</b>。</li></ul></div><div class="kp-card"><h4>水体自净与氧垂曲线</h4><ul><li>四区划分：<b>清洁水区 → 污染恶化区 → 恢复区 → 清洁水区</b>。</li><li><b>a–o 段</b>：耗氧速率 &gt; 复氧速率，DO 大幅下降，亏氧量增加。</li><li><b>o 点（氧垂点 / 临界氧亏点）</b>：耗氧速率 = 复氧速率，DO 最低、亏氧量最大。</li><li><b>o–b 段</b>：复氧速率 &gt; 耗氧速率，DO 回升；<b>b 点以后</b>恢复到排污口前状态。</li></ul></div><div class="kp-card"><h4>污水处理程度分级</h4><ul><li><b>一级处理</b>：主要去除悬浮固体污染物（物理法）。</li><li><b>二级处理</b>：去除溶解性或胶体态有机物（生物法）。</li><li><b>三级 / 深度处理</b>：进一步脱氮除磷、去难降解有机物及盐分，满足高排放标准或再生回用。</li></ul></div></div>
+          <div class="qbank-box">
+            <div class="qbank-head">
+              <h3>📝 本章题库复习题</h3>
+              <div class="filter-pills">
+                <button class="pill active" onclick="filterChapter('ch1', 'all', this)">全部 (18)</button>
+                <button class="pill" onclick="filterChapter('ch1', 'obj', this)">客观题 (单选/判断)</button>
+                <button class="pill" onclick="filterChapter('ch1', 'subj', this)">主观题 (填空/名词/简答)</button>
+              </div>
+            </div>
+            <div class="q-list">
+            <div class="q-item" id="ch1_q0" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">生活污水的pH 一般呈:</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="D" onclick="checkChoice(this, 'ch1_q0')">A. 中性</button><button class="opt-btn" data-letter="B" data-correct="D" onclick="checkChoice(this, 'ch1_q0')">B. 微碱性</button><button class="opt-btn" data-letter="C" data-correct="D" onclick="checkChoice(this, 'ch1_q0')">C. 中性、微酸性</button><button class="opt-btn" data-letter="D" data-correct="D" onclick="checkChoice(this, 'ch1_q0')">D. 中性、微碱性</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch1_q0')">查看答案</button>
+                <span class="judge-msg" id="ch1_q0_msg"></span>
+              </div>
+              <div class="ans-box" id="ch1_q0_ans">
+                <div><b>正确答案：</b>D</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch1_q1" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">城市污水二级处理一般是以( )物质为其主要去除对象的。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="C" onclick="checkChoice(this, 'ch1_q1')">A. DO</button><button class="opt-btn" data-letter="B" data-correct="C" onclick="checkChoice(this, 'ch1_q1')">B. TS</button><button class="opt-btn" data-letter="C" data-correct="C" onclick="checkChoice(this, 'ch1_q1')">C. BOD</button><button class="opt-btn" data-letter="D" data-correct="C" onclick="checkChoice(this, 'ch1_q1')">D. SS</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch1_q1')">查看答案</button>
+                <span class="judge-msg" id="ch1_q1_msg"></span>
+              </div>
+              <div class="ans-box" id="ch1_q1_ans">
+                <div><b>正确答案：</b>C</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch1_q2" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">污水处理工艺中一级处理主要的去除对象是:</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="D" onclick="checkChoice(this, 'ch1_q2')">A. 残留的悬浮物和胶体、BOD和COD,氨氮、硝酸盐、磷酸盐</button><button class="opt-btn" data-letter="B" data-correct="D" onclick="checkChoice(this, 'ch1_q2')">B. 不能自然沉淀分离的微细悬浮颗粒、乳化物,难于为生物降解的有机物和有毒有害的无机物</button><button class="opt-btn" data-letter="C" data-correct="D" onclick="checkChoice(this, 'ch1_q2')">C. 水呈胶体和溶解状态的有机污染物</button><button class="opt-btn" data-letter="D" data-correct="D" onclick="checkChoice(this, 'ch1_q2')">D. 水中呈悬浮状态的固体污染物</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch1_q2')">查看答案</button>
+                <span class="judge-msg" id="ch1_q2_msg"></span>
+              </div>
+              <div class="ans-box" id="ch1_q2_ans">
+                <div><b>正确答案：</b>D</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch1_q3" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">一般生活污水中的杂质最多的是(  )</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="C" onclick="checkChoice(this, 'ch1_q3')">A. 无机物</button><button class="opt-btn" data-letter="B" data-correct="C" onclick="checkChoice(this, 'ch1_q3')">B. SS</button><button class="opt-btn" data-letter="C" data-correct="C" onclick="checkChoice(this, 'ch1_q3')">C. 有机物</button><button class="opt-btn" data-letter="D" data-correct="C" onclick="checkChoice(this, 'ch1_q3')">D. 有毒物质</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch1_q3')">查看答案</button>
+                <span class="judge-msg" id="ch1_q3_msg"></span>
+              </div>
+              <div class="ans-box" id="ch1_q3_ans">
+                <div><b>正确答案：</b>C</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch1_q4" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">在典型城市污水处理工艺流程中,二级处理系统是城市污水处理厂的核心,它的主要作用：</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="C" onclick="checkChoice(this, 'ch1_q4')">A. 去除污水中的各种胶体污染物质,让它们自己沉降排除</button><button class="opt-btn" data-letter="B" data-correct="C" onclick="checkChoice(this, 'ch1_q4')">B. 去除污水中的固体污染物质,从大块垃圾到颗粒为数毫米的悬浮物</button><button class="opt-btn" data-letter="C" data-correct="C" onclick="checkChoice(this, 'ch1_q4')">C. 去除污水中的呈胶体和溶解状态的有机污染物</button><button class="opt-btn" data-letter="D" data-correct="C" onclick="checkChoice(this, 'ch1_q4')">D. 去除污水中的固体污染物质,以及其他状态的各种污染物</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch1_q4')">查看答案</button>
+                <span class="judge-msg" id="ch1_q4_msg"></span>
+              </div>
+              <div class="ans-box" id="ch1_q4_ans">
+                <div><b>正确答案：</b>C</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch1_q5" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">关于氧垂曲线,说法不正确的是:</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="C" onclick="checkChoice(this, 'ch1_q5')">A. 曲线上升阶段耗氧速率&lt;复氧速率</button><button class="opt-btn" data-letter="B" data-correct="C" onclick="checkChoice(this, 'ch1_q5')">B. 曲线下降阶段耗氧速率&gt;复氧速率</button><button class="opt-btn" data-letter="C" data-correct="C" onclick="checkChoice(this, 'ch1_q5')">C. 受污点即亏氧量最大点</button><button class="opt-btn" data-letter="D" data-correct="C" onclick="checkChoice(this, 'ch1_q5')">D. 曲线末端溶解氧恢复到初始状态</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch1_q5')">查看答案</button>
+                <span class="judge-msg" id="ch1_q5_msg"></span>
+              </div>
+              <div class="ans-box" id="ch1_q5_ans">
+                <div><b>正确答案：</b>C</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch1_q6" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">规划采用好氧塘对10万m³/d污水厂尾水（BOD≤10mg/L）进行深度处理，使出水达到地表水环境 要求。表面负荷率0.002-0.004kg / ㎡·d。塘面积达不到要求的是：</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch1_q6')">A. 20万㎡</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch1_q6')">B. 30万㎡</button><button class="opt-btn" data-letter="C" data-correct="A" onclick="checkChoice(this, 'ch1_q6')">C. 40万㎡</button><button class="opt-btn" data-letter="D" data-correct="A" onclick="checkChoice(this, 'ch1_q6')">D. 50万㎡</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch1_q6')">查看答案</button>
+                <span class="judge-msg" id="ch1_q6_msg"></span>
+              </div>
+              <div class="ans-box" id="ch1_q6_ans">
+                <div><b>正确答案：</b>A</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch1_q7" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">污水的BOD5、COD、TOD之间的关系是( )。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch1_q7')">A. TOD &gt; COD &gt; BOD5</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch1_q7')">B. COD &gt; TOD &gt; BOD5</button><button class="opt-btn" data-letter="C" data-correct="A" onclick="checkChoice(this, 'ch1_q7')">C. BOD5 &gt; COD &gt; TOD</button><button class="opt-btn" data-letter="D" data-correct="A" onclick="checkChoice(this, 'ch1_q7')">D. TOD &gt; BOD5 &gt; COD</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch1_q7')">查看答案</button>
+                <span class="judge-msg" id="ch1_q7_msg"></span>
+              </div>
+              <div class="ans-box" id="ch1_q7_ans">
+                <div><b>正确答案：</b>A</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch1_q8" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">中国的水短缺单纯是资源性短缺和工程性短缺。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch1_q8')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch1_q8')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch1_q8')">查看答案</button>
+                <span class="judge-msg" id="ch1_q8_msg"></span>
+              </div>
+              <div class="ans-box" id="ch1_q8_ans">
+                <div><b>正确答案：</b>错</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch1_q9" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">水体的自净能力仅受控于水体的水动力条件。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch1_q9')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch1_q9')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch1_q9')">查看答案</button>
+                <span class="judge-msg" id="ch1_q9_msg"></span>
+              </div>
+              <div class="ans-box" id="ch1_q9_ans">
+                <div><b>正确答案：</b>错</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch1_q10" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">CODCr（化学需氧量）是衡量水中有机物和还原性无机物含量的一个重要污染指标。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch1_q10')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch1_q10')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch1_q10')">查看答案</button>
+                <span class="judge-msg" id="ch1_q10_msg"></span>
+              </div>
+              <div class="ans-box" id="ch1_q10_ans">
+                <div><b>正确答案：</b>对</div>
+                <div class="ans-exp"><b>解析：</b>CODcr通过强氧化剂测定水中可被氧化的有机和无机物质总量，因此是评估水质的一个关键指标，该说</div>
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch1_q11" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">地方排放标准不能低于国家排放标准。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch1_q11')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch1_q11')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch1_q11')">查看答案</button>
+                <span class="judge-msg" id="ch1_q11_msg"></span>
+              </div>
+              <div class="ans-box" id="ch1_q11_ans">
+                <div><b>正确答案：</b>对</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch1_q12" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">无机污染物对水体污染自净有很大影响,是污水处理的重要对象。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch1_q12')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch1_q12')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch1_q12')">查看答案</button>
+                <span class="judge-msg" id="ch1_q12_msg"></span>
+              </div>
+              <div class="ans-box" id="ch1_q12_ans">
+                <div><b>正确答案：</b>错</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch1_q13" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">水体中溶解氧的含量是分析水体自净能力的主要指标。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch1_q13')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch1_q13')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch1_q13')">查看答案</button>
+                <span class="judge-msg" id="ch1_q13_msg"></span>
+              </div>
+              <div class="ans-box" id="ch1_q13_ans">
+                <div><b>正确答案：</b>对</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch1_q14" data-type="填空题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-fill">填空题</span>
+                <span class="q-stem-text">根据好氧塘在处理系统中的位置和功能,好氧塘可分为____、____、____等三种。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch1_q14')">查看答案</button>
+                <span class="judge-msg" id="ch1_q14_msg"></span>
+              </div>
+              <div class="ans-box" id="ch1_q14_ans">
+                <div><b>正确答案：</b>(1) 高负荷好氧塘 (2) 普通好氧塘 (3) 深度处理好氧塘;</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch1_q15" data-type="填空题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-fill">填空题</span>
+                <span class="q-stem-text">表征水体中好氧有机污染物含量的指标有____、____、____、TOD等。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch1_q15')">查看答案</button>
+                <span class="judge-msg" id="ch1_q15_msg"></span>
+              </div>
+              <div class="ans-box" id="ch1_q15_ans">
+                <div><b>正确答案：</b>(1) BOD；COD；TOC (2) COD；BOD；TOC (3) TOC；COD；BOD；</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch1_q16" data-type="简答题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">简答题</span>
+                <span class="q-stem-text">2019年中央农办等九部门联合印发了《关于推进农村生活污水治理的指导意见》，强调要以 污水减量化、分类就地处理、循环利用为导向，走出一条具有中国特色的农村生活污水治理 之路。从技术角度，谈谈你对农村污水处理的技术方案。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch1_q16')">查看答案</button>
+                <span class="judge-msg" id="ch1_q16_msg"></span>
+              </div>
+              <div class="ans-box" id="ch1_q16_ans">
+                <div><b>正确答案：</b>采用的技术路线应能体现上述三个导向。</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch1_q17" data-type="简答题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">简答题</span>
+                <span class="q-stem-text">表征水中有机物的指标有哪些？说明各指标含义和大小关系</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch1_q17')">查看答案</button>
+                <span class="judge-msg" id="ch1_q17_msg"></span>
+              </div>
+              <div class="ans-box" id="ch1_q17_ans">
+                <div><b>正确答案：</b>1. 表征水中有机物的指标有生化需氧量BOD，化学需氧量COD，总需氧量TOD 和总有机碳TOC。 2. 各指标的含义略 3. 大小关系 对于同一水质来说，一般 TOD&gt;CODcr&gt;CODMn TOD&gt; CODcr&gt;BODL&gt;BOD5</div>
+                
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        
+
+        <section id="ch2" class="section-block">
+          <div class="section-header">
+            <div>
+              <h2>第2章 污水物化处理技术</h2>
+              <p class="muted">格栅、中和、化学沉淀、化学混凝、沉淀理论、气浮</p>
+            </div>
+            <span class="count-pill">本章知识点 3 块 · 题库精选 22 题</span>
+          </div>
+          <div class="kp-grid"><div class="kp-card"><h4>格栅、中和与化学沉淀</h4><ul><li><b>格栅</b>：截留粗大漂浮物；倾斜安装增大过水面积、减小水头损失；栅后槽底下降 h<sub>2</sub> 避免栅前涌水。</li><li><b>酸碱中和</b>：Q<sub>1</sub>C<sub>1</sub>n<sub>1</sub> = Q<sub>2</sub>C<sub>2</sub>n<sub>2</sub>；过滤中和适用于硫酸浓度 &gt;2–3 g/L 的酸性废水。</li><li><b>化学沉淀</b>：[M<sup>m+</sup>]<sup>n</sup>[N<sup>n-</sup>]<sup>m</sup> &gt; L<sub>MnNm</sub> 时析出沉淀；化学除磷投加 Al<sup>3+</sup>、Fe<sup>3+</sup>、Ca<sup>2+</sup>。</li></ul></div><div class="kp-card"><h4>化学混凝机理</h4><ul><li>胶体稳定主因：<b>同号电荷静电斥力 + 水化膜</b>。</li><li>四大机理：<b>压缩双电层、电性中和、吸附架桥、沉淀物网捕</b>。</li><li>概念区分：<b>凝聚</b>（脱稳聚集）、<b>絮凝</b>（高分子吸附架桥形成大絮体）、<b>混凝</b>（凝聚 + 絮凝）。投药过量会导致胶体带异号电荷而重新稳定。</li></ul></div><div class="kp-card"><h4>沉淀理论与气浮</h4><ul><li>四种沉淀：<b>自由沉降</b>（沉砂池）、<b>絮凝沉淀</b>（初沉池、二沉池初期）、<b>区域/成层沉淀</b>（二沉池中下部）、<b>压缩沉淀</b>（污泥斗、浓缩池）。</li><li><b>斯托克斯公式</b>：u = (ρ<sub>s</sub> - ρ<sub>L</sub>)gd<sup>2</sup> / (18μ)，与粒径平方成正比，受水温（μ）影响。</li><li><b>理想沉淀池</b>：E = u<sub>i</sub> / u<sub>0</sub> = u<sub>i</sub> / (Q/A)，去除率<b>只与表面负荷 q=Q/A（表面积 A）有关，与池深和停留时间无关</b>。斜板沉淀池<b>不宜作二沉池</b>（易堵塞、厌氧上浮）。</li><li><b>气浮</b>：接触角 <b>θ &gt; 90°</b> 疏水易气浮；<b>部分回流加压溶气气浮</b>最常用（节能、气泡小、与混凝结合好）。</li></ul></div></div>
+          <div class="qbank-box">
+            <div class="qbank-head">
+              <h3>📝 本章题库复习题</h3>
+              <div class="filter-pills">
+                <button class="pill active" onclick="filterChapter('ch2', 'all', this)">全部 (22)</button>
+                <button class="pill" onclick="filterChapter('ch2', 'obj', this)">客观题 (单选/判断)</button>
+                <button class="pill" onclick="filterChapter('ch2', 'subj', this)">主观题 (填空/名词/简答)</button>
+              </div>
+            </div>
+            <div class="q-list">
+            <div class="q-item" id="ch2_q0" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">某污水处理厂初次沉淀池和二次沉淀池均为方形,周边均匀出水,曝气池为4座方形池,完全混合式,用 表面机械曝气器充氧与搅拌。曝气池,4池串联,则( )。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch2_q0')">A. 不可按阶段曝气法运行</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch2_q0')">B. 既可按推流式运式运行,也可按阶段曝气法运行</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch2_q0')">C. 既不可按推流式运式运行,也不可按阶段曝气法运行</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch2_q0')">D. 不可按推流式运行</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q0')">查看答案</button>
+                <span class="judge-msg" id="ch2_q0_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q0_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q1" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">混凝反应设备中主要设计参数为</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch2_q1')">A. 搅拌时间和搅拌强度</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch2_q1')">B. 功率和效率</button><button class="opt-btn" data-letter="C" data-correct="A" onclick="checkChoice(this, 'ch2_q1')">C. 反应时间和水流设备梯度</button><button class="opt-btn" data-letter="D" data-correct="A" onclick="checkChoice(this, 'ch2_q1')">D. 流量和反应时间</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q1')">查看答案</button>
+                <span class="judge-msg" id="ch2_q1_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q1_ans">
+                <div><b>正确答案：</b>A</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q2" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">污水处理中，化学混凝法的主要作用机理不包括( )。 -</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="D" onclick="checkChoice(this, 'ch2_q2')">A. 压缩双电层</button><button class="opt-btn" data-letter="B" data-correct="D" onclick="checkChoice(this, 'ch2_q2')">B. 电性中和</button><button class="opt-btn" data-letter="C" data-correct="D" onclick="checkChoice(this, 'ch2_q2')">C. 吸附架桥</button><button class="opt-btn" data-letter="D" data-correct="D" onclick="checkChoice(this, 'ch2_q2')">D. 氧化还原</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q2')">查看答案</button>
+                <span class="judge-msg" id="ch2_q2_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q2_ans">
+                <div><b>正确答案：</b>D</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q3" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">利用化学混凝法处理水库水时发现:硫酸铝的混凝效果要比聚合氯化铝混凝效果好,则主要的混凝机 理是</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch2_q3')">A. 吸附架桥</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch2_q3')">B. 压缩双电层</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch2_q3')">C. 网捕</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch2_q3')">D. 卷扫</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q3')">查看答案</button>
+                <span class="judge-msg" id="ch2_q3_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q3_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q4" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">污水处理中，气浮法主要用于分离( )。 -</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch2_q4')">A. 密度大于水的颗粒</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch2_q4')">B. 密度接近或小于水的颗粒</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch2_q4')">C. 溶解性污染物</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch2_q4')">D. 重金属离子</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q4')">查看答案</button>
+                <span class="judge-msg" id="ch2_q4_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q4_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q5" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">污水处理中，化学混凝法的主要作用机理不包括( )。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="D" onclick="checkChoice(this, 'ch2_q5')">A. 压缩双电层</button><button class="opt-btn" data-letter="B" data-correct="D" onclick="checkChoice(this, 'ch2_q5')">B. 电性中和</button><button class="opt-btn" data-letter="C" data-correct="D" onclick="checkChoice(this, 'ch2_q5')">C. 吸附架桥</button><button class="opt-btn" data-letter="D" data-correct="D" onclick="checkChoice(this, 'ch2_q5')">D. 氧化还原</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q5')">查看答案</button>
+                <span class="judge-msg" id="ch2_q5_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q5_ans">
+                <div><b>正确答案：</b>D</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q6" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">下列选项中不是常用沉砂池的是(  )。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="D" onclick="checkChoice(this, 'ch2_q6')">A. 平流沉砂池</button><button class="opt-btn" data-letter="B" data-correct="D" onclick="checkChoice(this, 'ch2_q6')">B. 曝气沉砂池</button><button class="opt-btn" data-letter="C" data-correct="D" onclick="checkChoice(this, 'ch2_q6')">C. 旋流沉砂池</button><button class="opt-btn" data-letter="D" data-correct="D" onclick="checkChoice(this, 'ch2_q6')">D. 多尔沉砂池</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q6')">查看答案</button>
+                <span class="judge-msg" id="ch2_q6_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q6_ans">
+                <div><b>正确答案：</b>D</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q7" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">在污水处理过程中，格栅的主要功能是( )。 -</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch2_q7')">A. 去除污水中的溶解性污染物</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch2_q7')">B. 截留污水中的粗大漂浮物和悬浮物</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch2_q7')">C. 去除污水中的重金属</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch2_q7')">D. 去除污水中的有机物</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q7')">查看答案</button>
+                <span class="judge-msg" id="ch2_q7_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q7_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q8" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">细格栅间隙一般为3~10mm.</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch2_q8')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch2_q8')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q8')">查看答案</button>
+                <span class="judge-msg" id="ch2_q8_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q8_ans">
+                <div><b>正确答案：</b>对</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q9" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">气浮可代替二沉池，分离和浓缩活性污泥。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch2_q9')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch2_q9')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q9')">查看答案</button>
+                <span class="judge-msg" id="ch2_q9_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q9_ans">
+                <div><b>正确答案：</b>对</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q10" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">活性污泥絮凝体越大,与污水的接触面积越大,则所需的溶解氧浓度就大。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch2_q10')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch2_q10')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q10')">查看答案</button>
+                <span class="judge-msg" id="ch2_q10_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q10_ans">
+                <div><b>正确答案：</b>对</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q11" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">计算格栅每日栅渣量时应按照最高日水量进行计算。(  )</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch2_q11')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch2_q11')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q11')">查看答案</button>
+                <span class="judge-msg" id="ch2_q11_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q11_ans">
+                <div><b>正确答案：</b>错</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q12" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">斜板（管）沉淀池具有去除效率高、占地面积小等优点，适宜作为二沉池使用。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch2_q12')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch2_q12')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q12')">查看答案</button>
+                <span class="judge-msg" id="ch2_q12_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q12_ans">
+                <div><b>正确答案：</b>错</div>
+                <div class="ans-exp"><b>解析：</b>不适合做二沉池，污泥会堵塞</div>
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q13" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">对于含有疏水性悬浮物质的污水，可以通过投加化学药剂，改变颗粒亲水性能，提高悬浮物质的溶 解程度从而提高气浮效率。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch2_q13')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch2_q13')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q13')">查看答案</button>
+                <span class="judge-msg" id="ch2_q13_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q13_ans">
+                <div><b>正确答案：</b>错</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q14" data-type="填空题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-fill">填空题</span>
+                <span class="q-stem-text">混凝过程包括____和____两个阶段,前者要求快速和剧烈搅拌,后者要求水流速度随絮体结 大而逐渐降低。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q14')">查看答案</button>
+                <span class="judge-msg" id="ch2_q14_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q14_ans">
+                <div><b>正确答案：</b>(1) 答案 (2) 凝聚(混合) (3) 絮凝(反应);</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q15" data-type="填空题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-fill">填空题</span>
+                <span class="q-stem-text">格栅是由一组平行的金属栅条、塑料齿等制成，栅条间形成缝隙。格栅按形状可分 为 平面 格栅和（  ）格栅，按栅条间隙可分为（  ）（50～100mm）、（ ）（10～ 40mm）、 细 （1.5～10mm）三种。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q15')">查看答案</button>
+                <span class="judge-msg" id="ch2_q15_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q15_ans">
+                <div><b>正确答案：</b>(1) 曲面 (2) 粗 (3) 中</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q16" data-type="填空题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-fill">填空题</span>
+                <span class="q-stem-text">理想沉淀池是指过水断面上各点，水平流速（   ）；悬浮物颗粒在水中的沉淀速度（ ），颗粒的水平流速与水流速度（  ）；在沉淀池进口处，悬浮物均匀分布；悬浮物落 到池底污泥区，即认为已被除去，不再浮起。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q16')">查看答案</button>
+                <span class="judge-msg" id="ch2_q16_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q16_ans">
+                <div><b>正确答案：</b>(1) 相同 (2) 恒定 (3) 相等</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q17" data-type="填空题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-fill">填空题</span>
+                <span class="q-stem-text">压力溶气气浮系统中,压力溶气罐的作用是____,空气释放系统的作用是____。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q17')">查看答案</button>
+                <span class="judge-msg" id="ch2_q17_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q17_ans">
+                <div><b>正确答案：</b>(1) 使水与空气充分接触、促使空气溶解 (2) 使溶气水中的气体以微气泡的形式释放出来</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q18" data-type="名词解释">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">名词解释</span>
+                <span class="q-stem-text">气固比A/S</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q18')">查看答案</button>
+                <span class="judge-msg" id="ch2_q18_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q18_ans">
+                <div><b>正确答案：</b>采用气浮法处理污水或浓缩污泥时,溶气水经减压释放出来的空气量和需要去除(浓缩)的固体量之重量比。</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q19" data-type="名词解释">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">名词解释</span>
+                <span class="q-stem-text">沉淀池表面负荷(表明定义、单位) 一. 名词解释 二. 论述题 1 2 3 6 7 8 11 12 13 16 17 18 21 22 23 24</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q19')">查看答案</button>
+                <span class="judge-msg" id="ch2_q19_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q19_ans">
+                <div><b>正确答案：</b>单位面积的沉淀池在单位时间内通过的流量,单位m3/m2.h。</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q20" data-type="名词解释">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">名词解释</span>
+                <span class="q-stem-text">污泥体积指数</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q20')">查看答案</button>
+                <span class="judge-msg" id="ch2_q20_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q20_ans">
+                <div><b>正确答案：</b>指曝气池出口处的混合液经过30min静置沉淀后，1g干污泥所形成的沉淀污泥体积。SVI更能准确地评价污 泥凝聚性能及沉淀性能。</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch2_q21" data-type="简答题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">简答题</span>
+                <span class="q-stem-text">简述影响混凝效果的因素</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch2_q21')">查看答案</button>
+                <span class="judge-msg" id="ch2_q21_msg"></span>
+              </div>
+              <div class="ans-box" id="ch2_q21_ans">
+                <div><b>正确答案：</b>(1)水温:水温影响无机盐类的水解。水温低时,水解反应慢,水粘度大,絮凝体不易形成。 (2)水的PH值和碱 度。不同的PH值,铝盐与铁盐混凝剂的水解产物的形态不一样,混凝效果也不同。 (3)水中杂质的性质、组成</div>
+                
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        
+
+        <section id="ch3" class="section-block">
+          <div class="section-header">
+            <div>
+              <h2>第3章 污水生化处理技术（核心重点）</h2>
+              <p class="muted">生化动力学、脱氮除磷、厌氧 UASB、活性污泥法、生物膜法、稳定塘与土地处理</p>
+            </div>
+            <span class="count-pill">本章知识点 4 块 · 题库精选 36 题</span>
+          </div>
+          <div class="kp-grid"><div class="kp-card"><h4>生化基础与脱氮除磷</h4><ul><li><b>好氧 vs 厌氧</b>：好氧（DO&gt;2 mg/L）反应快、容积小但能耗高产泥多；厌氧（DO&lt;0.2 mg/L）能耗低产沼气、产泥极少，适于高浓度有机废水。</li><li><b>生物脱氮三步</b>：氨化 → 硝化（好氧，需氧 4.57 g/gN，消耗碱度 7.14 g CaCO<sub>3</sub>/gN）→ 反硝化（缺氧，需碳源，产生碱度 3.57 g CaCO<sub>3</sub>/gN）。</li><li><b>脱氮新工艺</b>：<b>短程硝化-反硝化</b>（止步于 NO<sub>2</sub><sup>-</sup>，省氧省碳、产泥降至 1/4）；<b>厌氧氨氧化</b>（NH<sub>4</sub><sup>+</sup> + NO<sub>2</sub><sup>-</sup> → N<sub>2</sub> + 2H<sub>2</sub>O，自养无需外加碳源和曝气）。</li><li><b>生物除磷</b>：聚磷菌<b>厌氧释磷</b>（吸收 VFA 合成 PHB）、<b>好氧过量吸磷</b>，通过排放富磷剩余污泥除磷。</li><li><b>微生物生长规律</b>：延滞期 → 对数期 → 稳定期 → 衰亡期；活性污泥通常控制在<b>稳定期末期或衰亡期初期</b>。</li></ul></div><div class="kp-card"><h4>活性污泥法与厌氧工艺</h4><ul><li><b>污泥指标</b>：MLSS = M<sub>a</sub>+M<sub>e</sub>+M<sub>i</sub>+M<sub>ii</sub>；SVI = SV(mL/L) / MLSS(g/L)，正常 <b>50–150</b>，&lt;50 活性差，<b>&gt;200 易污泥膨胀</b>。</li><li><b>常见工艺</b>：完全混合（抗冲击强）、延时曝气（内源呼吸、泥少稳定）、氧化沟（推流+完全混合、DO 梯度利脱氮）、AB 法（A 段高负荷、B 段低负荷）、SBR（五工序周期运行、抑制膨胀）。</li><li><b>A<sup>2</sup>/O 工艺</b>：厌氧池（释磷、氨化）→ 缺氧池（反硝化脱氮）→ 好氧池（去 BOD、硝化、过量吸磷）。</li><li><b>UASB 反应器</b>：由<b>反应区（污泥床+悬浮层）、沉淀区、三相分离器</b>组成，利用产气和进水搅拌，颗粒污泥沉降性能好。</li></ul></div><div class="kp-card"><h4>生物膜法（重点板块）</h4><ul><li><b>结构与机理</b>：污水—流动水层—附着水层—生物膜（好氧层+厌氧层）—滤料；通过吸附、扩散、氧化分解完成净化。</li><li><b>与活性污泥法对比</b>：微生物多样化、食物链长（原生/后生动物多、剩余污泥少）、可存活世代时间长的硝化菌；耐冲击负荷、固液分离好、适于低浓度污水。</li><li><b>生物滤池类型</b>：普通（q=1–4 m<sup>3</sup>/(m<sup>2</sup>·d)）、<b>高负荷（q=5–40 m<sup>3</sup>/(m<sup>2</sup>·d)，BOD 负荷 0.5–2.5 kg/(m<sup>3</sup>·d)，常回流）</b>、塔式（塑料滤料）。</li><li><b>其他生物膜工艺</b>：生物转盘（不需曝气和回流、占地大）；生物接触氧化（无污泥膨胀、不需污泥回流、去除负荷算容积）；<b>曝气生物滤池 BAF</b>（不设二沉池、抗冲击、对进水 SS 要求高）。</li></ul></div><div class="kp-card"><h4>稳定塘与土地处理</h4><ul><li><b>好氧塘</b>：藻菌共生，白天光合作用 pH 升、DO 升，夜间相反。<b>兼性塘</b>：上层好氧、中层兼性、底层厌氧消化。</li><li><b>人工湿地</b>：基质、植物、微生物协同；脱氮靠吸附/离子交换/植物吸收/硝化反硝化；除磷主要靠植物吸收和基质化学沉淀。</li></ul></div></div>
+          <div class="qbank-box">
+            <div class="qbank-head">
+              <h3>📝 本章题库复习题</h3>
+              <div class="filter-pills">
+                <button class="pill active" onclick="filterChapter('ch3', 'all', this)">全部 (36)</button>
+                <button class="pill" onclick="filterChapter('ch3', 'obj', this)">客观题 (单选/判断)</button>
+                <button class="pill" onclick="filterChapter('ch3', 'subj', this)">主观题 (填空/名词/简答)</button>
+              </div>
+            </div>
+            <div class="q-list">
+            <div class="q-item" id="ch3_q0" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">下列关于生物脱氮的描述哪项是不正确的?</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="D" onclick="checkChoice(this, 'ch3_q0')">A. 反硝化聚磷菌既能够以溶解氧又能以硝酸盐作为电子受体,在进行反硝化的同时完成吸磷</button><button class="opt-btn" data-letter="B" data-correct="D" onclick="checkChoice(this, 'ch3_q0')">B. ANAMMOX工艺可以在厌氧条件下,以亚硝酸盐为电子受体,可以将氨转化为N2</button><button class="opt-btn" data-letter="C" data-correct="D" onclick="checkChoice(this, 'ch3_q0')">C. 在10℃~25℃的范围内,硝化细菌的最大比增长速率基本遵从Arrhenius公式</button><button class="opt-btn" data-letter="D" data-correct="D" onclick="checkChoice(this, 'ch3_q0')">D. 反硝化反应产生的碱度可以完全补充硝化反应消耗的碱度,因此A/O脱氮工艺将缺氧区放置在前端</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q0')">查看答案</button>
+                <span class="judge-msg" id="ch3_q0_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q0_ans">
+                <div><b>正确答案：</b>D</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q1" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">下列对好氧生物处理的影响因素不正确的是(  )</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="D" onclick="checkChoice(this, 'ch3_q1')">A. 温度每增加10~15℃,微生物活动能力增加一倍</button><button class="opt-btn" data-letter="B" data-correct="D" onclick="checkChoice(this, 'ch3_q1')">B. 当pH&lt;6.5或pH&gt;9时,微生物生长受到抑制</button><button class="opt-btn" data-letter="C" data-correct="D" onclick="checkChoice(this, 'ch3_q1')">C. 水中溶解氧应维持2mg/L以上</button><button class="opt-btn" data-letter="D" data-correct="D" onclick="checkChoice(this, 'ch3_q1')">D. 好氧微生物对氮、磷的需要量为BOD5:N:P=200:5:1</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q1')">查看答案</button>
+                <span class="judge-msg" id="ch3_q1_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q1_ans">
+                <div><b>正确答案：</b>D</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q2" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">自养型微生物以（ ）为碳源（电子供体），其终点产物为二氧化碳、氨和水等无机物，同时放出 能量。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch3_q2')">A. 有机物</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch3_q2')">B. 无机物</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch3_q2')">C. 有机物或无机物</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch3_q2')">D. 悬浮物</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q2')">查看答案</button>
+                <span class="judge-msg" id="ch3_q2_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q2_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q3" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">下列哪一项不属于人工湿地的脱氮过程。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch3_q3')">A. 微生物硝化反硝化</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch3_q3')">B. 化学沉淀</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch3_q3')">C. 植物吸收</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch3_q3')">D. 基质吸附</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q3')">查看答案</button>
+                <span class="judge-msg" id="ch3_q3_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q3_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q4" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">活性污泥法处理污水,曝气池中的微生物需要营养物BOD5:N:P为</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch3_q4')">A. 200:5:1</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch3_q4')">B. 100:5:1</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch3_q4')">C. 100:10:1</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch3_q4')">D. 100:50:10</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q4')">查看答案</button>
+                <span class="judge-msg" id="ch3_q4_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q4_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q5" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">关于生物法脱氮流程,不正确的是:</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch3_q5')">A. 常见工艺有A/O工艺</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch3_q5')">B. 前置反硝化往往需要外加碳源</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch3_q5')">C. 硝化效果影响TN的去除效果</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch3_q5')">D. 为使硝化菌存活并繁殖，应保持较长的污泥龄</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q5')">查看答案</button>
+                <span class="judge-msg" id="ch3_q5_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q5_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q6" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">通常传统活性污泥法易于改造成( )系统,以适应负荷的增加。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="C" onclick="checkChoice(this, 'ch3_q6')">A. 渐减曝气</button><button class="opt-btn" data-letter="B" data-correct="C" onclick="checkChoice(this, 'ch3_q6')">B. 阶段曝气</button><button class="opt-btn" data-letter="C" data-correct="C" onclick="checkChoice(this, 'ch3_q6')">C. 生物吸附</button><button class="opt-btn" data-letter="D" data-correct="C" onclick="checkChoice(this, 'ch3_q6')">D. 完全混合</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q6')">查看答案</button>
+                <span class="judge-msg" id="ch3_q6_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q6_ans">
+                <div><b>正确答案：</b>C</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q7" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">()法可以提高空气的利用率和曝气池的工作能力。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch3_q7')">A. 渐减曝气</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch3_q7')">B. 阶段曝气</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch3_q7')">C. 生物吸附</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch3_q7')">D. 表面曝气</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q7')">查看答案</button>
+                <span class="judge-msg" id="ch3_q7_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q7_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q8" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">曝气生物滤池有多种运行方式为:</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch3_q8')">A. 向上</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch3_q8')">B. 也可向下也可向上</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch3_q8')">C. 向下</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch3_q8')">D. 以上都不对</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q8')">查看答案</button>
+                <span class="judge-msg" id="ch3_q8_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q8_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q9" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">污水处理中，好氧生物处理的适宜温度范围是( )。 -</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="C" onclick="checkChoice(this, 'ch3_q9')">A. 0-10℃</button><button class="opt-btn" data-letter="B" data-correct="C" onclick="checkChoice(this, 'ch3_q9')">B. 10-20℃</button><button class="opt-btn" data-letter="C" data-correct="C" onclick="checkChoice(this, 'ch3_q9')">C. 20-40℃</button><button class="opt-btn" data-letter="D" data-correct="C" onclick="checkChoice(this, 'ch3_q9')">D. 40-60℃</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q9')">查看答案</button>
+                <span class="judge-msg" id="ch3_q9_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q9_ans">
+                <div><b>正确答案：</b>C</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q10" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">生物膜与活性污泥中不同的微生物是</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="C" onclick="checkChoice(this, 'ch3_q10')">A. 后生动物</button><button class="opt-btn" data-letter="B" data-correct="C" onclick="checkChoice(this, 'ch3_q10')">B. 细菌、真菌</button><button class="opt-btn" data-letter="C" data-correct="C" onclick="checkChoice(this, 'ch3_q10')">C. 藻类</button><button class="opt-btn" data-letter="D" data-correct="C" onclick="checkChoice(this, 'ch3_q10')">D. 原生动物</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q10')">查看答案</button>
+                <span class="judge-msg" id="ch3_q10_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q10_ans">
+                <div><b>正确答案：</b>C</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q11" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">根据长期的运行经验，采用鼓风曝气设备的传统活性污泥法，曝气池内MLSS一般在:</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch3_q11')">A. 3-5g/L</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch3_q11')">B. 2-4g/L</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch3_q11')">C. 6-8g/L</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch3_q11')">D. 4-6g/L</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q11')">查看答案</button>
+                <span class="judge-msg" id="ch3_q11_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q11_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q12" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">曝气系统必须要有足够的供氧能力才能保持较高的污泥浓度。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch3_q12')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch3_q12')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q12')">查看答案</button>
+                <span class="judge-msg" id="ch3_q12_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q12_ans">
+                <div><b>正确答案：</b>对</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q13" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">MLVSS是指混合液活性污泥中有机性固体物质部分的浓度,它代表活性微生物的量。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch3_q13')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch3_q13')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q13')">查看答案</button>
+                <span class="judge-msg" id="ch3_q13_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q13_ans">
+                <div><b>正确答案：</b>对</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q14" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">UASB反应器排泥系统只设置在反应器底部。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch3_q14')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch3_q14')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q14')">查看答案</button>
+                <span class="judge-msg" id="ch3_q14_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q14_ans">
+                <div><b>正确答案：</b>错</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q15" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">污水的高级处理中,常用A/O法进行生物脱磷,其机理为一些细菌在有氧时释放磷,而在无氧时吸收磷, 对富磷污泥的分离即可实现脱磷。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch3_q15')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch3_q15')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q15')">查看答案</button>
+                <span class="judge-msg" id="ch3_q15_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q15_ans">
+                <div><b>正确答案：</b>错</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q16" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">曝气池中DO含量一般应该不低于5mg/L</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch3_q16')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch3_q16')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q16')">查看答案</button>
+                <span class="judge-msg" id="ch3_q16_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q16_ans">
+                <div><b>正确答案：</b>错</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q17" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">在生物厌氧处理过程中，少量的溶解氧能够促进产甲烷菌的产甲烷作用。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch3_q17')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch3_q17')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q17')">查看答案</button>
+                <span class="judge-msg" id="ch3_q17_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q17_ans">
+                <div><b>正确答案：</b>错</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q18" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">细菌是活性污泥在组成和净化功能上的中心,是微生物中最主要的成分。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch3_q18')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch3_q18')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q18')">查看答案</button>
+                <span class="judge-msg" id="ch3_q18_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q18_ans">
+                <div><b>正确答案：</b>对</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q19" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">厌氧消化既可在中温进行，也可在高温进行。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch3_q19')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch3_q19')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q19')">查看答案</button>
+                <span class="judge-msg" id="ch3_q19_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q19_ans">
+                <div><b>正确答案：</b>对</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q20" data-type="填空题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-fill">填空题</span>
+                <span class="q-stem-text">有机污染物排入河流后,经好氧微生物降解而大量消耗水中的溶解氧,同时,空中的溶解氧不断溶入水 中,河流的DO曲线呈下垂状,故称____。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q20')">查看答案</button>
+                <span class="judge-msg" id="ch3_q20_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q20_ans">
+                <div><b>正确答案：</b>(1) 氧垂曲线</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q21" data-type="填空题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-fill">填空题</span>
+                <span class="q-stem-text">鼓风曝气亦称压缩空气曝气,鼓风曝气系统包括____,风管和____。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q21')">查看答案</button>
+                <span class="judge-msg" id="ch3_q21_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q21_ans">
+                <div><b>正确答案：</b>(1) 风机 (2) 曝气装置</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q22" data-type="填空题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-fill">填空题</span>
+                <span class="q-stem-text">活性污泥系统中,____和____的出现,其数量和种类在一定程度上还能预示和指示出水水质, 因此也常称其为 “ 指示性微生物 ” 。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q22')">查看答案</button>
+                <span class="judge-msg" id="ch3_q22_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q22_ans">
+                <div><b>正确答案：</b>(1) 原生动物 (2) 后生动物;</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q23" data-type="填空题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-fill">填空题</span>
+                <span class="q-stem-text">衡量曝气设备性能的指标有____、充氧能力和____。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q23')">查看答案</button>
+                <span class="judge-msg" id="ch3_q23_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q23_ans">
+                <div><b>正确答案：</b>(1) 答案 (2) 氧转移速率 (3) 氧利用率;</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q24" data-type="填空题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-fill">填空题</span>
+                <span class="q-stem-text">当前广泛用于活性污泥处理系统的曝气设备分为 ____ 和 ____。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q24')">查看答案</button>
+                <span class="judge-msg" id="ch3_q24_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q24_ans">
+                <div><b>正确答案：</b>(1) 鼓风曝气 (2) 机械曝气;</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q25" data-type="名词解释">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">名词解释</span>
+                <span class="q-stem-text">MLSS(标明公式,单位)</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q25')">查看答案</button>
+                <span class="judge-msg" id="ch3_q25_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q25_ans">
+                <div><b>正确答案：</b>活性污泥曝气池中混合液悬浮固体浓度;单位是mg/L;公式:MLSS=Ma+Me+Mi+Mii</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q26" data-type="名词解释">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">名词解释</span>
+                <span class="q-stem-text">污水土地处理</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q26')">查看答案</button>
+                <span class="judge-msg" id="ch3_q26_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q26_ans">
+                <div><b>正确答案：</b>利用土壤的物理、化学与生物化学作用,将污水中的污染物去除,使之转化为新的水资源,达到重新回收、利 用的处理方法</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q27" data-type="名词解释">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">名词解释</span>
+                <span class="q-stem-text">湿地处理系统</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q27')">查看答案</button>
+                <span class="judge-msg" id="ch3_q27_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q27_ans">
+                <div><b>正确答案：</b>将污水投放到土壤经常处于水饱和状态而且生长有芦苇,香蒲等耐水植物的沼泽地上,污水沿一定方向流动, 在流动过程中,在耐水植物和土壤联合作用下,污水得到净化的一种土地处理工艺</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q28" data-type="名词解释">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">名词解释</span>
+                <span class="q-stem-text">BOD 污泥负荷率(标明公式,单位)</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q28')">查看答案</button>
+                <span class="judge-msg" id="ch3_q28_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q28_ans">
+                <div><b>正确答案：</b>指单位质量活性污泥在单位时间内所能承受的BOD5量;单位kg BOD5/(kgMLVSS·d);公式:</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q29" data-type="简答题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">简答题</span>
+                <span class="q-stem-text">4．水体自净有哪几种类型？氧垂曲线的特点和使用范围是什么？</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q29')">查看答案</button>
+                <span class="judge-msg" id="ch3_q29_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q29_ans">
+                <div><b>正确答案：</b>答：污染物随污水排入水体后，经过物理的、化学的与生物化学的作用，使污染的浓度降低或总量减少，受污染的水体部分 地或完全地恢复原状，这种现象称为水体自净或水体净化。包括物理净化、化学净化和生物净化。物理净化指污染物质由于 稀释、扩散、沉淀或挥发等作用使河水污染物质浓度降低的过程。化学净化指污染物质由于氧化、还原、分解等作用使河水 污染物质浓度降低的过程。生物净化指由于水中生物活动，尤其是水中微生物对有机物的氧化分解作用而引起的污染物质浓 度降低的过程。 有机物排入河流后，经微生物降解而大量消耗水中的溶解氧，使河水亏氧；另一方面，空气中的氧通过河流水面不断地溶入 水中，使溶解氧逐步得到恢复。耗氧与亏氧是同时存在的， DO曲线呈悬索状下垂，称为氧垂直曲线。适用于一维河流和不 考虑扩散的情况下。</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q30" data-type="简答题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">简答题</span>
+                <span class="q-stem-text">某曝气池中活性污泥浓度为3000mg/L,二沉池的排泥浓度为8000mg/L。求回流比r。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q30')">查看答案</button>
+                <span class="judge-msg" id="ch3_q30_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q30_ans">
+                <div><b>正确答案：</b>解:回流污泥浓度ρsr 和曝气池污泥浓度ρsa的关系为: 可以算出:r=0.6</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q31" data-type="简答题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">简答题</span>
+                <span class="q-stem-text">请图示AN/O脱氮工艺和Ap/O除磷工艺流程,两种工艺中,A池功能有何不同?O池功能有何不同?</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q31')">查看答案</button>
+                <span class="judge-msg" id="ch3_q31_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q31_ans">
+                <div><b>正确答案：</b>工艺流程略（2分）。 脱氮工艺中，A池为缺氧池,主要进行反硝化反应。反硝化菌以污水中的有机物为碳源,将好氧池回流 的硝化液转化为氮气去除；O池为好氧池,主要进行有机物的去除和好氧硝化反应。硝化菌将污水中的氨氮 转化为硝酸盐氮。（2分） 除磷工艺中，A池为厌氧池，聚磷菌进行磷的释放，将有机磷转化为无机磷，同时合成PHB；O池为好 氧池，在好氧池聚磷菌好氧分解PHB，释放能量用于过量吸收水中磷酸盐，以聚磷的形式积聚于体内，通 过排放增值的活性污泥可实现磷的去除。（2分）</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q32" data-type="简答题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">简答题</span>
+                <span class="q-stem-text">画出厌氧—缺氧一好氧同步脱氮除磷工艺流程,并简要说明脱氮除磷的机理</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q32')">查看答案</button>
+                <span class="judge-msg" id="ch3_q32_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q32_ans">
+                <div><b>正确答案：</b>(1)工艺流程如图:(2)该工艺脱氮机理:在好氧段进行硝化反应,将氨氮氧化未硝酸盐氮,硝化液回流至缺氧段进 行反硝化,将硝酸盐氮转化为氮气从水中去除; 除磷机理:在厌氧段聚磷菌进行磷的释放,将有机磷转化为无机 磷,同时合成PHB,在好氧段聚磷菌好氧分解PHB,释放能量用于过量吸收水中磷酸盐,以聚磷的形式积聚于体 内,通过排放增值的活性污泥可实现磷的去除。</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q33" data-type="简答题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">简答题</span>
+                <span class="q-stem-text">传统活性污泥法处理系统存在哪些问题？举出1种能克服这些问题的活性污泥工艺的演变运 行方式。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q33')">查看答案</button>
+                <span class="judge-msg" id="ch3_q33_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q33_ans">
+                <div><b>正确答案：</b>（1）传统活性污泥法原污水从池首进入，与回流污泥混合从池首到池尾推流流动，沿途曝气，从池尾出 水。优点是处理效果极好，不易污泥膨胀。缺点是耐冲击负荷能力差，对水质、水量变化地适应性低；曝 气池容积大，占用土地多；供氧和需氧不平衡。 （2）阶段曝气活性污泥法污水沿曝气池的长度分散但均衡地进入，需氧和供氧较平衡，耐水量，水质冲 击负荷强。</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q34" data-type="简答题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">简答题</span>
+                <span class="q-stem-text">简述前置反硝化生物脱氮工艺（缺氧—好氧工艺）的优缺点。画出其工艺流程框图。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q34')">查看答案</button>
+                <span class="judge-msg" id="ch3_q34_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q34_ans">
+                <div><b>正确答案：</b>答：（1）前置反硝化生物脱氮工艺优点 ①反硝化产生碱度补充硝化反应之需，约可补偿硝化反应中所消耗的碱度的50%左右； ②利用原污水中有机物，无需外加碳源； ③利用硝酸盐作为电子受体处理进水中有机污染物，这不仅可以节省后续曝气量，而且反硝 化细菌对碳源的利用更广泛，甚至包括难降解有机物； ④前置缺氧池可以有效控制系统的污泥膨胀； ⑤该工艺流程简单，因而基建费用及运行费用较低，对现有设施的改造比较容易，脱氮效率 一般在70%左右。 （2）前置反硝化生物脱氮工艺缺点  出水中仍有一定浓度的硝酸盐，在二沉池中，有可能 进行反硝化反应，造成污泥上浮，影响出水水质。  （ 3）工艺流程图略</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch3_q35" data-type="论述题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">论述题</span>
+                <span class="q-stem-text">简述生物脱氮的基本原理并论述短程硝化-反硝化和厌氧氨氧化的优缺点。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch3_q35')">查看答案</button>
+                <span class="judge-msg" id="ch3_q35_msg"></span>
+              </div>
+              <div class="ans-box" id="ch3_q35_ans">
+                <div><b>正确答案：</b>生物脱氮的基本原理 生物脱氮是通过微生物的代谢作用将污水中的氮化合物转化为氮气，从而实现氮的去除。生物脱氮过程主要 氨化作用：有机氮化合物在氨化菌的作用下，分解转化为氨氮（NH₄⁺-N）。 硝化作用：硝化过程由亚硝酸菌和硝酸菌完成，分为两步。亚硝酸菌将氨氮氧化为亚硝酸氮（NO₂⁻-N） 硝酸菌将亚硝酸氮进一步氧化为硝酸氮（NO₃⁻-N） 反硝化作用： 在缺氧或厌氧条件下，反硝化细菌将硝酸氮还原为亚硝酸氮，最终转化为氮气（N₂）释放到大气中。 短程硝化-反硝化（Partial Nitrification-Denitrification,PN-D） 短程硝化-反硝化是一种优化的生物脱氮工艺，通过控制硝化过程，将氨氮部分氧化为亚硝酸氮，然后进行 优点： 相对于传统硝化-反硝化： ——氧化过程缩短，节省氧供应量，降低能耗； ——反硝化过程缩短，可减少碳源投加，节约运行费用，同时提高TN去除率； ——亚硝酸反硝化速率快于硝酸反硝化，反应时间缩短，反应器容积可减小； ——硝化与反硝化在同一反应器，减少投碱量；——污泥产率只有原来的1/4。 缺点： • 操作复杂：需要精确控制硝化过程，防止亚硝酸氮进一步氧化为硝酸氮，操作难度较大。 • 稳定性差：系统对环境条件变化敏感，如温度、pH值和溶解氧的变化，可能导致系统不稳定。 • 亚硝酸氮积累：如果反硝化过程不完全，可能导致亚硝酸氮积累，影响出水水质。 厌氧氨氧化（Anaerobic Ammonium Oxidation,Anammox） 厌氧氨氧化是一种新型的生物脱氮工艺，通过厌氧氨氧化菌（AnAOB）将氨氮和亚硝酸氮直接转化为氮气， 优点： 优势：过程自养，不需要外加碳源来反硝化；无需曝气；操作费用降低90%。 问题：由于NO2-在大部分污水是不够显著的，所以要结合其他技术。</div>
+                
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        
+
+        <section id="ch4" class="section-block">
+          <div class="section-header">
+            <div>
+              <h2>第4章 污水深度处理技术</h2>
+              <p class="muted">过滤、氧化还原、吸附、离子交换、膜分离</p>
+            </div>
+            <span class="count-pill">本章知识点 3 块 · 题库精选 22 题</span>
+          </div>
+          <div class="kp-grid"><div class="kp-card"><h4>过滤与氧化还原</h4><ul><li><b>普通快滤池</b>：机械筛滤 + 接触絮凝吸附；含污能力取决于 <b>L/d</b>；反冲洗通过水力剪切和颗粒摩擦清除截留物、恢复过滤能力。</li><li><b>氯消毒</b>：低 pH 下 <b>HOCl</b> 含量高，杀菌能力强。</li><li><b>药剂还原除铬</b>：铁屑在酸性条件下还原 Cr<sup>6+</sup> 为 Cr<sup>3+</sup>，再加碱生成 Cr(OH)<sub>3</sub> 和 Fe(OH)<sub>3</sub> 沉淀。</li></ul></div><div class="kp-card"><h4>吸附与离子交换</h4><ul><li><b>吸附等温式</b>：Langmuir（单分子层，适于任意浓度）；Freundlich（适于中等浓度，1/n 在 0.1–0.5 易吸附，&gt;2 难吸附）。</li><li><b>固定床穿透曲线</b>：出水浓度达进水 5% 至 100% 的过程；多床串联或移动床提高利用率。</li><li><b>离子交换</b>：全交换容量 &gt; 平衡交换容量 &gt; 工作交换容量；含铬废水用<b>双阴柱全酸性全饱和流程</b>（先阳柱除 Cr<sup>3+</sup>，再阴柱除 CrO<sub>4</sub><sup>2-</sup>/Cr<sub>2</sub>O<sub>7</sub><sup>2-</sup>）。</li></ul></div><div class="kp-card"><h4>膜分离技术</h4><ul><li><b>电渗析</b>：电位差驱动、离子交换膜；浓差极化导致结垢，需控制极限电流密度、定期倒换电极和酸洗。</li><li><b>微滤 / 超滤</b>：压力差驱动、筛分机理；通过提高错流流速或气液冲刷减缓浓差极化。</li><li><b>反渗透</b>：操作压力必须 <b>&gt; 溶液渗透压</b>；高选择性半透膜；提高湍流度或浓水循环减缓浓差极化。</li></ul></div></div>
+          <div class="qbank-box">
+            <div class="qbank-head">
+              <h3>📝 本章题库复习题</h3>
+              <div class="filter-pills">
+                <button class="pill active" onclick="filterChapter('ch4', 'all', this)">全部 (22)</button>
+                <button class="pill" onclick="filterChapter('ch4', 'obj', this)">客观题 (单选/判断)</button>
+                <button class="pill" onclick="filterChapter('ch4', 'subj', this)">主观题 (填空/名词/简答)</button>
+              </div>
+            </div>
+            <div class="q-list">
+            <div class="q-item" id="ch4_q0" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">污水处理中，离子交换法的主要作用是( )。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch4_q0')">A. 去除污水中的悬浮物</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch4_q0')">B. 去除污水中的溶解性离子</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch4_q0')">C. 去除污水中的有机物</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch4_q0')">D. 去除污水中的重金属</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q0')">查看答案</button>
+                <span class="judge-msg" id="ch4_q0_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q0_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q1" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">关于活性炭的说法不正确的是:</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch4_q1')">A. 活性炭是以含碳为主的物质经高温碳化和活化而成</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch4_q1')">B. 活性炭比表面积越大越好</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch4_q1')">C. 活性炭本身是非极性的</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch4_q1')">D. 活性炭还具有催化氧化作用和催化还原作用</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q1')">查看答案</button>
+                <span class="judge-msg" id="ch4_q1_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q1_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q2" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">胶粒表面对异号离子,异号胶粒等有强烈吸附作用,这种作用属于胶体脱稳机理中的哪 一种?</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch4_q2')">A. 网捕作用</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch4_q2')">B. 吸附电中和作用</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q2')">查看答案</button>
+                <span class="judge-msg" id="ch4_q2_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q2_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q3" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">过滤过程中，关于深层过滤和表面过滤的说法，正确的是( )</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="C" onclick="checkChoice(this, 'ch4_q3')">A. 深层过滤是指悬浮颗粒被截留在滤料表面形成的滤饼中</button><button class="opt-btn" data-letter="B" data-correct="C" onclick="checkChoice(this, 'ch4_q3')">B. 表面过滤是指悬浮颗粒被截留在滤料内部</button><button class="opt-btn" data-letter="C" data-correct="C" onclick="checkChoice(this, 'ch4_q3')">C. 深层过滤料内部空隙大于悬浮颗粒粒径</button><button class="opt-btn" data-letter="D" data-correct="C" onclick="checkChoice(this, 'ch4_q3')">D. 表面过滤过滤介质的孔一般要比待过滤流体中固体颗粒的粒径大</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q3')">查看答案</button>
+                <span class="judge-msg" id="ch4_q3_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q3_ans">
+                <div><b>正确答案：</b>C</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q4" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">污水处理中，离子交换法的主要作用是( )。 -</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch4_q4')">A. 去除污水中的悬浮物</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch4_q4')">B. 去除污水中的溶解性离子</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch4_q4')">C. 去除污水中的有机物</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch4_q4')">D. 去除污水中的重金属</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q4')">查看答案</button>
+                <span class="judge-msg" id="ch4_q4_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q4_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q5" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">下列关于滤池反冲洗的说法，错误的是( )</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="C" onclick="checkChoice(this, 'ch4_q5')">A. 反冲洗的目的是清除截留物，恢复过滤能力</button><button class="opt-btn" data-letter="B" data-correct="C" onclick="checkChoice(this, 'ch4_q5')">B. 膨胀率是反冲洗的一个重要控制指标</button><button class="opt-btn" data-letter="C" data-correct="C" onclick="checkChoice(this, 'ch4_q5')">C. 反冲洗强度越大，冲洗效果越好，因此应尽可能增大反冲洗强度</button><button class="opt-btn" data-letter="D" data-correct="C" onclick="checkChoice(this, 'ch4_q5')">D. 反冲洗时间一般根据出水浊度来确定</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q5')">查看答案</button>
+                <span class="judge-msg" id="ch4_q5_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q5_ans">
+                <div><b>正确答案：</b>C</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q6" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">在水质分析中,通常用过滤的方法将杂质分为:</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch4_q6')">A. 悬浮物与胶体物</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch4_q6')">B. 悬浮物与溶解物</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch4_q6')">C. 胶体物与溶解物</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch4_q6')">D. 漂浮物与有机物</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q6')">查看答案</button>
+                <span class="judge-msg" id="ch4_q6_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q6_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q7" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">关于活性炭的说法不正确的是</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch4_q7')">A. 活性炭比表面积越大越好</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch4_q7')">B. 活性炭是以含碳为主的物质经高温碳化和活化而成</button><button class="opt-btn" data-letter="C" data-correct="A" onclick="checkChoice(this, 'ch4_q7')">C. 活性炭还具有催化氧化作用和催化还原作用</button><button class="opt-btn" data-letter="D" data-correct="A" onclick="checkChoice(this, 'ch4_q7')">D. 活性炭本身是非极性的</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q7')">查看答案</button>
+                <span class="judge-msg" id="ch4_q7_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q7_ans">
+                <div><b>正确答案：</b>A</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q8" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">过滤过程中，深层过滤适用于去除较高浓度悬浊液中的大颗粒，表面过滤适用于去除 较低浓度悬浊液中微小颗粒。( )</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch4_q8')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch4_q8')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q8')">查看答案</button>
+                <span class="judge-msg" id="ch4_q8_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q8_ans">
+                <div><b>正确答案：</b>错</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q9" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">好氧生物处理中,微生物都是呈悬浮状态来进行吸附分解氧化污水中的有机物。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch4_q9')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch4_q9')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q9')">查看答案</button>
+                <span class="judge-msg" id="ch4_q9_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q9_ans">
+                <div><b>正确答案：</b>错</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q10" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">按污水在池中的流型和混合特征,活性污泥法可分为生物吸附法和完全混合法。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch4_q10')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch4_q10')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q10')">查看答案</button>
+                <span class="judge-msg" id="ch4_q10_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q10_ans">
+                <div><b>正确答案：</b>错</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q11" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">胶体颗粒表面能吸附溶液中电解质的某些阳离子或 阴离子而使本身带电。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch4_q11')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch4_q11')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q11')">查看答案</button>
+                <span class="judge-msg" id="ch4_q11_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q11_ans">
+                <div><b>正确答案：</b>对</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q12" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">一般活性污泥是具有很强的吸附和氧化分解有机物的能力。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch4_q12')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch4_q12')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q12')">查看答案</button>
+                <span class="judge-msg" id="ch4_q12_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q12_ans">
+                <div><b>正确答案：</b>对</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q13" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">AB法工艺中，A段主要是利用微生物的吸附作用对有机物进行去除。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch4_q13')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch4_q13')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q13')">查看答案</button>
+                <span class="judge-msg" id="ch4_q13_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q13_ans">
+                <div><b>正确答案：</b>对</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q14" data-type="填空题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-fill">填空题</span>
+                <span class="q-stem-text">离子交换过程分为____、 反洗 、再生 和____四个阶段。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q14')">查看答案</button>
+                <span class="judge-msg" id="ch4_q14_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q14_ans">
+                <div><b>正确答案：</b>(1) 交换 (2) 清洗;</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q15" data-type="填空题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-fill">填空题</span>
+                <span class="q-stem-text">土地处理系统的净化机理包括物理过滤、物理吸附、物理沉积、物理化学吸附、化学 反应和化学沉淀以及____等过程。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q15')">查看答案</button>
+                <span class="judge-msg" id="ch4_q15_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q15_ans">
+                <div><b>正确答案：</b>(1) 生物降解</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q16" data-type="填空题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-fill">填空题</span>
+                <span class="q-stem-text">水处理中除盐就是减少水中溶解性盐类(包括各种阳离子和阴离子)的总量,除盐的方法有 ____、____、____等。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q16')">查看答案</button>
+                <span class="judge-msg" id="ch4_q16_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q16_ans">
+                <div><b>正确答案：</b>(1) 电渗析 (2) 离子交换 (3) 反渗透;</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q17" data-type="填空题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-fill">填空题</span>
+                <span class="q-stem-text">污水的物理处理方法有____、____ 等,主要去除对象是污水中的____。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q17')">查看答案</button>
+                <span class="judge-msg" id="ch4_q17_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q17_ans">
+                <div><b>正确答案：</b>(1) 过滤 (2) 沉淀 (3) 悬浮物;</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q18" data-type="名词解释">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">名词解释</span>
+                <span class="q-stem-text">离子交换树脂全交换容量</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q18')">查看答案</button>
+                <span class="judge-msg" id="ch4_q18_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q18_ans">
+                <div><b>正确答案：</b>反映树脂交换能力的大小,至一定量的树脂所具有的活性基团或可交换离子的总数量,单位mol/kg或mol/L</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q19" data-type="名词解释">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">名词解释</span>
+                <span class="q-stem-text">活性污泥 一. 名词解释 二. 论述题 1 2 3 6 7 8 11 12 13 16 17 18 21 22 23 24 二. 论述题（共 2 题）</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q19')">查看答案</button>
+                <span class="judge-msg" id="ch4_q19_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q19_ans">
+                <div><b>正确答案：</b>由细菌、真菌、原生动物、后生动物等微生物群体及吸附的污水中有机和无机物质组成的、有一定活力 的、具有良好的净化污水功能的絮绒状污泥</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q20" data-type="简答题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">简答题</span>
+                <span class="q-stem-text">2．分析总固体、溶解性固体、悬浮性固体及挥发性固体指标之间的相互联系，画出这些指标的关系图。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q20')">查看答案</button>
+                <span class="judge-msg" id="ch4_q20_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q20_ans">
+                <div><b>正确答案：</b>答：水中所有残渣的总和称为总固体（TS），总固体包括溶解性固体（DS）和悬浮性固体（SS）。水样经过滤后，滤液蒸 干所得的固体即为溶解性固体（DS），滤渣脱水烘干后即是悬浮固体（SS）。固体残渣根据挥发性能可分为挥发性固体 （VS）和固定性固体（FS）。将固体在600℃的温度下灼烧，挥发掉的即市是挥发性固体（VS），灼烧残渣则是固定性固 体（FS）。溶解性固体一般表示盐类的含量，悬浮固体表示水中不溶解的固态物质含量，挥发性固体反映固体的有机成分含 量。 关系图：总固体=溶解性固体+悬浮固体=挥发性固体+固定性固体</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch4_q21" data-type="简答题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">简答题</span>
+                <span class="q-stem-text">解释吸附——再生活性污泥法 的运行方式及优缺点</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch4_q21')">查看答案</button>
+                <span class="judge-msg" id="ch4_q21_msg"></span>
+              </div>
+              <div class="ans-box" id="ch4_q21_ans">
+                <div><b>正确答案：</b>（1）运行方式：把吸附阶段和再生阶段分成两个部分，中间进水，从吸附阶段 部分流出进入二沉池，从二沉池回流污泥进入再生阶段的反应池，再生污泥与 原水混合流入吸附反应池。 （2）优点：①节约空气量，缩小池的容积。 ②耐水质，水量冲击能力强。 ③污泥吸附活性强。 ④丝状菌不易繁殖，防止污泥膨胀。 ⑤使用上有很大灵活性。 （3）缺点：①处理效果不好。 ②不宜处理溶解性有机污染物含量多的污水。</div>
+                
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        
+
+        <section id="ch5" class="section-block">
+          <div class="section-header">
+            <div>
+              <h2>第5章 污泥的处理与处置</h2>
+              <p class="muted">污泥含水率与体积关系、污泥水分、浓缩/稳定/调理/脱水/干燥/焚化</p>
+            </div>
+            <span class="count-pill">本章知识点 2 块 · 题库精选 16 题</span>
+          </div>
+          <div class="kp-grid"><div class="kp-card"><h4>含水率与体积关系</h4><ul><li>含水率 &gt; 80% 时适用：<b>V<sub>1</sub> / V<sub>0</sub> = (100 - P<sub>0</sub>) / (100 - P<sub>1</sub>)</b>。</li><li>经典结论：含水率从 <b>97.5% 降至 95%</b>，污泥体积<b>减少一半</b>。</li></ul></div><div class="kp-card"><h4>污泥水分与处理工艺</h4><ul><li><b>四种水分</b>：游离水（浓缩去除）→ 毛细水（脱水去除）→ 吸附水与内部水（干燥/焚化去除）。</li><li><b>工艺链</b>：污泥浓缩（重力/气浮/离心）→ 污泥稳定（厌氧/好氧消化，投配率定义）→ 污泥调理（破坏胶体结构）→ 污泥脱水（降至 80% 以下）→ 干燥/焚化。</li></ul></div></div>
+          <div class="qbank-box">
+            <div class="qbank-head">
+              <h3>📝 本章题库复习题</h3>
+              <div class="filter-pills">
+                <button class="pill active" onclick="filterChapter('ch5', 'all', this)">全部 (16)</button>
+                <button class="pill" onclick="filterChapter('ch5', 'obj', this)">客观题 (单选/判断)</button>
+                <button class="pill" onclick="filterChapter('ch5', 'subj', this)">主观题 (填空/名词/简答)</button>
+              </div>
+            </div>
+            <div class="q-list">
+            <div class="q-item" id="ch5_q0" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">颗粒在污泥浓缩池底部中的沉淀类型是:</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="D" onclick="checkChoice(this, 'ch5_q0')">A. 自由沉淀</button><button class="opt-btn" data-letter="B" data-correct="D" onclick="checkChoice(this, 'ch5_q0')">B. 絮凝沉淀</button><button class="opt-btn" data-letter="C" data-correct="D" onclick="checkChoice(this, 'ch5_q0')">C. 拥挤沉淀</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch5_q0')">查看答案</button>
+                <span class="judge-msg" id="ch5_q0_msg"></span>
+              </div>
+              <div class="ans-box" id="ch5_q0_ans">
+                <div><b>正确答案：</b>D</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch5_q1" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">当污泥含水率由98%降低至94%时,污泥体积减小为原来体积的</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch5_q1')">A. 1/2</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch5_q1')">B. 1/3</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch5_q1')">C. 1/4</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch5_q1')">D. 2/3</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch5_q1')">查看答案</button>
+                <span class="judge-msg" id="ch5_q1_msg"></span>
+              </div>
+              <div class="ans-box" id="ch5_q1_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch5_q2" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">有利于减少初沉污泥中有机物含量的沉砂方式是( )。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch5_q2')">A. 平流沉砂</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch5_q2')">B. 曝气沉砂</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch5_q2')">C. 竖流沉砂</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch5_q2')">D. 旋流沉砂</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch5_q2')">查看答案</button>
+                <span class="judge-msg" id="ch5_q2_msg"></span>
+              </div>
+              <div class="ans-box" id="ch5_q2_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch5_q3" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">高速消化池中一级消化池的作用是:</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch5_q3')">A. 搅拌和加热污泥</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch5_q3')">B. 贮存污泥</button><button class="opt-btn" data-letter="C" data-correct="A" onclick="checkChoice(this, 'ch5_q3')">C. 消化污泥</button><button class="opt-btn" data-letter="D" data-correct="A" onclick="checkChoice(this, 'ch5_q3')">D. 浓缩污泥</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch5_q3')">查看答案</button>
+                <span class="judge-msg" id="ch5_q3_msg"></span>
+              </div>
+              <div class="ans-box" id="ch5_q3_ans">
+                <div><b>正确答案：</b>A</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch5_q4" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">有利于减少初沉污泥中有机物含量的沉砂方式是(  )</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch5_q4')">A. 平流沉砂</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch5_q4')">B. 曝气沉砂</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch5_q4')">C. 竖流沉砂</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch5_q4')">D. 旋流沉砂</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch5_q4')">查看答案</button>
+                <span class="judge-msg" id="ch5_q4_msg"></span>
+              </div>
+              <div class="ans-box" id="ch5_q4_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch5_q5" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">下面哪个不是常用的污泥浓缩方法</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch5_q5')">A. 带式压滤</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch5_q5')">B. 离心浓缩</button><button class="opt-btn" data-letter="C" data-correct="A" onclick="checkChoice(this, 'ch5_q5')">C. 重力浓缩</button><button class="opt-btn" data-letter="D" data-correct="A" onclick="checkChoice(this, 'ch5_q5')">D. 气浮浓缩</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch5_q5')">查看答案</button>
+                <span class="judge-msg" id="ch5_q5_msg"></span>
+              </div>
+              <div class="ans-box" id="ch5_q5_ans">
+                <div><b>正确答案：</b>A</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch5_q6" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">高速消化池中二级消化池内应有的装置是:</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="C" onclick="checkChoice(this, 'ch5_q6')">A. 蒸汽管</button><button class="opt-btn" data-letter="B" data-correct="C" onclick="checkChoice(this, 'ch5_q6')">B. 水射器</button><button class="opt-btn" data-letter="C" data-correct="C" onclick="checkChoice(this, 'ch5_q6')">C. 测压管</button><button class="opt-btn" data-letter="D" data-correct="C" onclick="checkChoice(this, 'ch5_q6')">D. 螺旋桨</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch5_q6')">查看答案</button>
+                <span class="judge-msg" id="ch5_q6_msg"></span>
+              </div>
+              <div class="ans-box" id="ch5_q6_ans">
+                <div><b>正确答案：</b>C</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch5_q7" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">以下不属于常见污泥浓缩方法的是:</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch5_q7')">A. 气浮浓缩</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch5_q7')">B. 过滤浓缩</button><button class="opt-btn" data-letter="C" data-correct="B" onclick="checkChoice(this, 'ch5_q7')">C. 重力浓缩</button><button class="opt-btn" data-letter="D" data-correct="B" onclick="checkChoice(this, 'ch5_q7')">D. 离心浓缩</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch5_q7')">查看答案</button>
+                <span class="judge-msg" id="ch5_q7_msg"></span>
+              </div>
+              <div class="ans-box" id="ch5_q7_ans">
+                <div><b>正确答案：</b>B</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch5_q8" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">泥沉降比不能用于控制剩余污泥的排放,只能反映污泥膨胀等异常情况。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch5_q8')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch5_q8')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch5_q8')">查看答案</button>
+                <span class="judge-msg" id="ch5_q8_msg"></span>
+              </div>
+              <div class="ans-box" id="ch5_q8_ans">
+                <div><b>正确答案：</b>错</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch5_q9" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">曝气池中每日排出的剩余污泥量应等于每天净增殖的污泥量。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch5_q9')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch5_q9')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch5_q9')">查看答案</button>
+                <span class="judge-msg" id="ch5_q9_msg"></span>
+              </div>
+              <div class="ans-box" id="ch5_q9_ans">
+                <div><b>正确答案：</b>对</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch5_q10" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">厌氧接触法与活性污泥工艺类似,从厌氧消化池流出的混合液直接进入沉淀池进行泥水分离。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch5_q10')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch5_q10')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch5_q10')">查看答案</button>
+                <span class="judge-msg" id="ch5_q10_msg"></span>
+              </div>
+              <div class="ans-box" id="ch5_q10_ans">
+                <div><b>正确答案：</b>错</div>
+                <div class="ans-exp"><b>解析：</b>先经过真空脱气</div>
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch5_q11" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">污泥负荷率小，曝气池体积小，但出水水质要降低，剩余污泥量增多。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch5_q11')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch5_q11')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch5_q11')">查看答案</button>
+                <span class="judge-msg" id="ch5_q11_msg"></span>
+              </div>
+              <div class="ans-box" id="ch5_q11_ans">
+                <div><b>正确答案：</b>错</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch5_q12" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">二沉池污泥斗的容积要考虑污泥浓缩的要求,但缺氧时间过长可能因反硝化而使污泥上浮,故浓缩时 间一般不超过24h。(  )</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch5_q12')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch5_q12')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch5_q12')">查看答案</button>
+                <span class="judge-msg" id="ch5_q12_msg"></span>
+              </div>
+              <div class="ans-box" id="ch5_q12_ans">
+                <div><b>正确答案：</b>错</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch5_q13" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">污泥沉降比不能用于控制剩余污泥的排放,只能反映污泥膨胀等异常情况。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="B" onclick="checkChoice(this, 'ch5_q13')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="B" onclick="checkChoice(this, 'ch5_q13')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch5_q13')">查看答案</button>
+                <span class="judge-msg" id="ch5_q13_msg"></span>
+              </div>
+              <div class="ans-box" id="ch5_q13_ans">
+                <div><b>正确答案：</b>错</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch5_q14" data-type="填空题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-fill">填空题</span>
+                <span class="q-stem-text">写出下列污泥含水成分的主要去除方法:空隙水:____、毛细水:____。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch5_q14')">查看答案</button>
+                <span class="judge-msg" id="ch5_q14_msg"></span>
+              </div>
+              <div class="ans-box" id="ch5_q14_ans">
+                <div><b>正确答案：</b>(1) 浓缩 (2) 脱水;</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch5_q15" data-type="填空题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-fill">填空题</span>
+                <span class="q-stem-text">污泥浓缩的目的在于____,污泥浓缩的方法有____、____ 和____离心法等。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch5_q15')">查看答案</button>
+                <span class="judge-msg" id="ch5_q15_msg"></span>
+              </div>
+              <div class="ans-box" id="ch5_q15_ans">
+                <div><b>正确答案：</b>(1) 减小污泥体积 (2) 沉降法 (3) 气浮法;</div>
+                
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        
+
+        <section id="ch6" class="section-block">
+          <div class="section-header">
+            <div>
+              <h2>第6章 工业废水处理</h2>
+              <p class="muted">调节池、可降解性评价（BOD5/COD、OUR 曲线）、工艺流程选择</p>
+            </div>
+            <span class="count-pill">本章知识点 2 块 · 题库精选 9 题</span>
+          </div>
+          <div class="kp-grid"><div class="kp-card"><h4>调节池与可降解性评价</h4><ul><li><b>调节池分类</b>：均量池、均质池、均化池、事故池。</li><li><b>BOD<sub>5</sub>/COD 判定</b>：&gt;0.45 易生化；0.3–0.4 可生化；0.2–0.3 生化性差；&lt;0.2 难生化。</li><li><b>OUR（耗氧速率）曲线</b>：在内源呼吸线之上 → 可生化性强；重合 → 难利用但无毒；在其之下 → 有抑制或毒害；与横轴重合 → 微生物死亡。</li></ul></div><div class="kp-card"><h4>工业废水工艺流程原则</h4><ul><li>物化预处理（隔油、气浮、中和、调节）→ 生化处理（水解酸化 + A/O、BAF、MBR、CAST 等）→ 深度处理（多介质过滤、臭氧/生物炭、UF+RO 除盐回用）。</li></ul></div></div>
+          <div class="qbank-box">
+            <div class="qbank-head">
+              <h3>📝 本章题库复习题</h3>
+              <div class="filter-pills">
+                <button class="pill active" onclick="filterChapter('ch6', 'all', this)">全部 (9)</button>
+                <button class="pill" onclick="filterChapter('ch6', 'obj', this)">客观题 (单选/判断)</button>
+                <button class="pill" onclick="filterChapter('ch6', 'subj', this)">主观题 (填空/名词/简答)</button>
+              </div>
+            </div>
+            <div class="q-list">
+            <div class="q-item" id="ch6_q0" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">某工业废水的BOD5/COD=0.5,可以初步判断:</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch6_q0')">A. 生化性较好</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch6_q0')">B. 生化性较差</button><button class="opt-btn" data-letter="C" data-correct="A" onclick="checkChoice(this, 'ch6_q0')">C. 不宜采用生化处理</button><button class="opt-btn" data-letter="D" data-correct="A" onclick="checkChoice(this, 'ch6_q0')">D. 厌氧之后再好氧处理</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch6_q0')">查看答案</button>
+                <span class="judge-msg" id="ch6_q0_msg"></span>
+              </div>
+              <div class="ans-box" id="ch6_q0_ans">
+                <div><b>正确答案：</b>A</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch6_q1" data-type="单选题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">单选题</span>
+                <span class="q-stem-text">氧垂曲线的最低点称为临界点，该点处耗氧速率（  ）复氧速率。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="C" onclick="checkChoice(this, 'ch6_q1')">A. 大于</button><button class="opt-btn" data-letter="B" data-correct="C" onclick="checkChoice(this, 'ch6_q1')">B. 小于</button><button class="opt-btn" data-letter="C" data-correct="C" onclick="checkChoice(this, 'ch6_q1')">C. 等于</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch6_q1')">查看答案</button>
+                <span class="judge-msg" id="ch6_q1_msg"></span>
+              </div>
+              <div class="ans-box" id="ch6_q1_ans">
+                <div><b>正确答案：</b>C</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch6_q2" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">在氧垂曲线的下降阶段，水体中的耗氧速率&gt;复氧速率。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch6_q2')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch6_q2')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch6_q2')">查看答案</button>
+                <span class="judge-msg" id="ch6_q2_msg"></span>
+              </div>
+              <div class="ans-box" id="ch6_q2_ans">
+                <div><b>正确答案：</b>对</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch6_q3" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">生物膜法适应冲击负荷变化能力强,适用于处理工业废水及其他水质水量波动较大的中小规模污水 处理。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch6_q3')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch6_q3')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch6_q3')">查看答案</button>
+                <span class="judge-msg" id="ch6_q3_msg"></span>
+              </div>
+              <div class="ans-box" id="ch6_q3_ans">
+                <div><b>正确答案：</b>对</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch6_q4" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">本课程将以工业废水处理为主线，介绍水污染控制的基本原理和工程技术方法。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch6_q4')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch6_q4')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch6_q4')">查看答案</button>
+                <span class="judge-msg" id="ch6_q4_msg"></span>
+              </div>
+              <div class="ans-box" id="ch6_q4_ans">
+                <div><b>正确答案：</b>对</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch6_q5" data-type="判断题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-choice">判断题</span>
+                <span class="q-stem-text">生物接触氧化池因同时具有活性污泥法和生物膜法的优点,所以在有机物工业废水处理、小型生活 污水处理中的到广泛应用。</span>
+              </div>
+              <div class="opts-grid"><button class="opt-btn" data-letter="A" data-correct="A" onclick="checkChoice(this, 'ch6_q5')">A. 对</button><button class="opt-btn" data-letter="B" data-correct="A" onclick="checkChoice(this, 'ch6_q5')">B. 错</button></div>
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch6_q5')">查看答案</button>
+                <span class="judge-msg" id="ch6_q5_msg"></span>
+              </div>
+              <div class="ans-box" id="ch6_q5_ans">
+                <div><b>正确答案：</b>对</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch6_q6" data-type="简答题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">简答题</span>
+                <span class="q-stem-text">SBR工艺和连续流活性污泥工艺相比有哪些特点</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch6_q6')">查看答案</button>
+                <span class="judge-msg" id="ch6_q6_msg"></span>
+              </div>
+              <div class="ans-box" id="ch6_q6_ans">
+                <div><b>正确答案：</b>(1)工艺系统简单,不设二沉池,无污泥回流设备; (2)耐冲击负荷,无需设调节池; (3)反应推动力大,出水水质优 异; (4)运行操作灵活,可达到脱氮除磷的效果; (5)污泥沉淀性能好,能有效防止污泥膨胀; (6)便于自控运行,易 于维护管理</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch6_q7" data-type="简答题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">简答题</span>
+                <span class="q-stem-text">10. 某工业废水水量为1200m3/d，水中悬浮固体浓度为800mg/L，需要进行气浮预处理，请为其设计平流式气浮处 理系统。</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch6_q7')">查看答案</button>
+                <span class="judge-msg" id="ch6_q7_msg"></span>
+              </div>
+              <div class="ans-box" id="ch6_q7_ans">
+                <div><b>正确答案：</b>答：由斯托克斯公式可知，通过采取相应的措施，增大悬浮颗粒的直径，减小流体的黏度等都能提高沉淀或气浮分离效果。 如：通过混凝处理增大颗粒粒径，提高水温以减小水的黏度。另外，也可以减小气泡直径来提高气浮分离效果。 为了提高气浮的分离效果，要保持水中表面活性物质的含量适度，对含有细分散亲水性颗粒杂质的工业废水，采用气浮法处 理时，除应用投加电解质混凝剂进行电中和方法外，还可用向水中投加浮选剂，使颗粒的亲水性表面改变为疏水性，使其能 与气泡粘附。 影响沉淀分离效果的因素有沿沉淀池宽度方向水流速度分布的不均匀性和紊流对去除率的影响，其中宽度方向水流速度分布 的不均匀性起主要作用。所以为了提高沉淀的分离效果，在沉淀池的设计过程中，为了使水流均匀分布，应严格控制沉淀区 长度，长宽比，长深比。</div>
+                
+              </div>
+            </div>
+            
+            <div class="q-item" id="ch6_q8" data-type="简答题">
+              <div class="q-item-head">
+                <span class="q-type-badge type-subj">简答题</span>
+                <span class="q-stem-text">11．如何改进及提高沉淀或气浮分离效果？</span>
+              </div>
+              
+              <div class="q-actions">
+                <button class="btn-ans" onclick="toggleAns('ch6_q8')">查看答案</button>
+                <span class="judge-msg" id="ch6_q8_msg"></span>
+              </div>
+              <div class="ans-box" id="ch6_q8_ans">
+                <div><b>正确答案：</b>答：由斯托克斯公式可知，通过采取相应的措施，增大悬浮颗粒的直径，减小流体的黏度等都能提高沉淀或气浮分离效果。 如：通过混凝处理增大颗粒粒径，提高水温以减小水的黏度。另外，也可以减小气泡直径来提高气浮分离效果。 为了提高气浮的分离效果，要保持水中表面活性物质的含量适度，对含有细分散亲水性颗粒杂质的工业废水，采用气浮法处 理时，除应用投加电解质混凝剂进行电中和方法外，还可用向水中投加浮选剂，使颗粒的亲水性表面改变为疏水性，使其能 与气泡粘附。 影响沉淀分离效果的因素有沿沉淀池宽度方向水流速度分布的不均匀性和紊流对去除率的影响，其中宽度方向水流速度分布 的不均匀性起主要作用。所以为了提高沉淀的分离效果，在沉淀池的设计过程中，为了使水流均匀分布，应严格控制沉淀区 长度，长宽比，长深比。</div>
+                
+              </div>
+            </div>
+            </div>
+          </div>
+        </section>
+        
+  </main>
+</div>
+
+<script>
+let doneMap = {};
+function updateStats() {
+  const keys = Object.keys(doneMap);
+  const ok = keys.filter(k => doneMap[k]).length;
+  document.getElementById('statDone').textContent = keys.length;
+  document.getElementById('statOk').textContent = ok;
+  document.getElementById('statRate').textContent = keys.length ? Math.round(ok / keys.length * 100) + '%' : '-';
+}
+
+function toggleSol(btn) {
+  const box = btn.nextElementSibling;
+  box.classList.toggle('open');
+  btn.textContent = box.classList.contains('open') ? '收起计算过程' : '显示完整计算过程';
+}
+
+let allCalcOpen = false;
+function toggleAllCalc() {
+  allCalcOpen = !allCalcOpen;
+  document.querySelectorAll('.sol-box').forEach(b => b.classList.toggle('open', allCalcOpen));
+  document.querySelectorAll('.btn-toggle').forEach(b => b.textContent = allCalcOpen ? '收起计算过程' : '显示完整计算过程');
+}
+
+function toggleAns(qid) {
+  document.getElementById(qid + '_ans').classList.toggle('open');
+}
+
+let allAnsOpen = false;
+function toggleAllAnswers() {
+  allAnsOpen = !allAnsOpen;
+  document.querySelectorAll('.ans-box').forEach(b => b.classList.toggle('open', allAnsOpen));
+}
+
+function checkChoice(btn, qid) {
+  const parent = btn.parentElement;
+  const correct = btn.dataset.correct;
+  const chosen = btn.dataset.letter;
+  parent.querySelectorAll('.opt-btn').forEach(b => {
+    b.classList.remove('correct', 'wrong');
+    if (b.dataset.letter === correct) b.classList.add('correct');
+  });
+  const msg = document.getElementById(qid + '_msg');
+  if (chosen === correct) {
+    msg.textContent = '✅ 回答正确';
+    msg.style.color = 'var(--ok)';
+    doneMap[qid] = true;
+  } else {
+    btn.classList.add('wrong');
+    msg.textContent = '❌ 正确答案：' + correct;
+    msg.style.color = 'var(--err)';
+    doneMap[qid] = false;
+  }
+  document.getElementById(qid + '_ans').classList.add('open');
+  updateStats();
+}
+
+function filterChapter(chId, mode, pillBtn) {
+  const sec = document.getElementById(chId);
+  sec.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  pillBtn.classList.add('active');
+  sec.querySelectorAll('.q-item').forEach(item => {
+    const t = item.dataset.type;
+    const isObj = (t === '单选题' || t === '判断题');
+    if (mode === 'all') item.style.display = '';
+    else if (mode === 'obj') item.style.display = isObj ? '' : 'none';
+    else item.style.display = !isObj ? '' : 'none';
+  });
+}
+
+function searchAll(kw) {
+  kw = kw.trim().toLowerCase();
+  document.querySelectorAll('.q-item, .calc-card, .kp-card').forEach(el => {
+    if (!kw) { el.style.display = ''; return; }
+    el.style.display = el.textContent.toLowerCase().includes(kw) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
